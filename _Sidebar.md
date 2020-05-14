@@ -12,10 +12,8 @@
           Basic
         </a>
       </summary>
-      <DL>
       <DD><a href=syntax>Syntax</a>
       <DD><a href=syntax>Syntax</a>
-      </DL>
     </details>
 </details>
 </DL>
