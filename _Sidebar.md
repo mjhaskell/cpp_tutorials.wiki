@@ -1,5 +1,5 @@
 # Navigation
-[Home](https://github.com/mjhaskell/cpp_tutorials/wiki)
+[Home](Home.md)
 <details>
 <summary>
 
