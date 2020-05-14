@@ -6,7 +6,7 @@
       Classes
     </a>
   </summary>
-  <details>
++ <details>
     <summary>
       <a href=basic>
         Basic
