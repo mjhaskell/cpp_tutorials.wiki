@@ -6,16 +6,16 @@
       Classes
     </a>
   </summary>
-  <details>
-    <summary>
-      <a href=basic>
-        Basic
+    <details>
+      <summary>
+        <a href=basic>
+          Basic
+        </a>
+      </summary>
+      <a href=syntax>
+        Syntax
       </a>
-    </summary>
-    <a href=syntax>
-      Syntax
-    </a>
-  </details>
+    </details>
 </details>
 
 <DL>
