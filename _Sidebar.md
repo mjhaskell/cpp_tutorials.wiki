@@ -31,8 +31,10 @@
           Basic
         </a>
       </summary>
-      <a href=syntax>&nbsp&nbsp&nbsp&nbspSyntax</a><br/>
-      <a href=syntax>&nbsp&nbsp&nbsp&nbspSyntax</a><br/>
+
+      <a href=syntax>Syntax</a><br/>
+
+      <a href=syntax>Syntax</a><br/>
     </details>
 </details>
 </DL>
