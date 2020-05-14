@@ -6,10 +6,14 @@
       Classes
     </a>
   </summary>
-+ <details>
+  <details>
     <summary>
-
-    * [Subpage](https://github.com/mjhaskell/cpp_tutorials/wiki/Test-Page-1)
+      <p>Basic</p>
     </summary>
+    <a href=syntax>
+      Syntax
+    </a>
   </details>
 </details>
+
+* [Subpage](https://github.com/mjhaskell/cpp_tutorials/wiki/Test-Page-1)
