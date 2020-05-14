@@ -1,6 +1,5 @@
 # Navigation
 ### [Home](Home)
-<hr />
 ## Topics
 <ul>
   <li><a href=Build-Process>Build Process</a>
