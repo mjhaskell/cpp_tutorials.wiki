@@ -12,17 +12,17 @@
           Basic
         </a>
       </summary>
-      <DD><a href=syntax>Syntax</a>
+      <DD><DD><a href=syntax>Syntax</a>
     </details>
 </details>
 
 <details>
 <summary>Heading1</summary>
 
-  <details>
++ <details>
     <summary>Heading1.1</summary>
 
-      <details>
+    + <details>
         <summary>Heading1.1.1</summary>
         even more text
       </details>
