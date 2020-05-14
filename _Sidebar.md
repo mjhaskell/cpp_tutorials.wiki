@@ -8,12 +8,12 @@
   </summary>
   <details>
     <summary>
-      <p>Basic</p>
+      <p>
+        Basic
+      </p>
     </summary>
     <a href=syntax>
       Syntax
     </a>
   </details>
 </details>
-
-* [Subpage](https://github.com/mjhaskell/cpp_tutorials/wiki/Test-Page-1)
