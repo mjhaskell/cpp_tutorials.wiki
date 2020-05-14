@@ -1,5 +1,6 @@
-# Navigation
 :toc:
+
+# Navigation
 
 ### [Home](Home)
 ### [Build Process](Build-Process)
