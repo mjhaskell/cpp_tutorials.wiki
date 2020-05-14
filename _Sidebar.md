@@ -32,8 +32,12 @@
 </details>
 
 <DL>
+<details>
+<summary>
 <DT>Salad
+</summary>
 <DD>Green stuff and dressing
+</details>
 <DT>The Meal
 <DD>Mystery meat and mashed yams
 <DT>Dessert
