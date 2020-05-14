@@ -7,24 +7,10 @@
 <hr />
 
 ## Topics
-<details>
-  <summary>
-    <a href=Build-Process>Build Process</a>
-  </summary>
-</details>
-
-<details>
-  <summary>
-    <a href=CMake>CMake</a>
-  </summary>
-</details>
-
-<details>
-  <summary>
-    <a href=Eigen>Eigen</a>
-  </summary>
-</details>
-
+<ul>
+  <li><a href=Build-Process>Build Process</a>
+  <li><a href=CMake>CMake</a>
+  <li><a href=Eigen>Eigen</a>
 <DL>
 <details>
   <summary>
