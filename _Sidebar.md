@@ -8,9 +8,9 @@
   </summary>
   <details>
     <summary>
-      <p>
+      <a href=basic>
         Basic
-      </p>
+      </a>
     </summary>
     <a href=syntax>
       Syntax
