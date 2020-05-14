@@ -1,5 +1,5 @@
 # Navigation
-[Home](Home.md)
+[Home](Home)
 <details>
 <summary>
 
