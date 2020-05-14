@@ -1,5 +1,12 @@
 # Navigation
+<style type="text/css">
+<!--
+ .tab { margin-left: 40px; }
+-->
+</style>
 ### [Home](Home)
+
+<a class="tab" href="Classes">Classes</a>
 
 <details>
   <summary>
