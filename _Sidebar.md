@@ -31,8 +31,8 @@
           Basic
         </a>
       </summary>
-      <a href=syntax style="margin-left: 80px">Syntax</a><br/>
-      <a href=syntax style="margin-left: 80px">Syntax</a><br/>
+      <a style="margin-left: 80px" href=syntax>Syntax</a><br/>
+      <p style="margin-left: 40px"><a href=syntax>Syntax</a></p><br/>
     </details>
 </details>
 </DL>
