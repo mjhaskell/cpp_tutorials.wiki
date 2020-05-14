@@ -1,8 +1,23 @@
 # Navigation
-[Home](Home)\
-[Build Process](Build-Process)\
-[CMake](CMake)\
-[Eigen](Eigen)<br/>
+### [Home](Home)
+
+<details>
+  <summary>
+    <a href=Build-Process>Build Process</a>
+  </summary>
+</details>
+
+<details>
+  <summary>
+    <a href=CMake>CMake</a>
+  </summary>
+</details>
+
+<details>
+  <summary>
+    <a href=Eigen>Eigen</a>
+  </summary>
+</details>
 
 <DL>
 <details>
@@ -16,7 +31,7 @@
           Basic
         </a>
       </summary>
-      <DD><a href=syntax><pre>    Syntax</pre></a>
+      <DD><a href=syntax>Syntax</a>
       <DD><a href=syntax>Syntax</a>
     </details>
 </details>
