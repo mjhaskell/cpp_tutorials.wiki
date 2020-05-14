@@ -1,9 +1,8 @@
 # Navigation
 [Home](Home)
-<details>
-<summary>
+<details><summary>
 
-[Classes](https://github.com/mjhaskell/cpp_tutorials/wiki/Test-Page-1)
+[Classes](classes)
 </summary>
 + <details>
     <summary>
