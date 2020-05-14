@@ -6,7 +6,7 @@
       Classes
     </a>
   </summary>
-+ <details>
+  <details>
     <summary>
       <a href=basic>
         Basic
@@ -17,3 +17,12 @@
     </a>
   </details>
 </details>
+
+<DL>
+<DT>Salad
+<DD>Green stuff and dressing
+<DT>The Meal
+<DD>Mystery meat and mashed yams
+<DT>Dessert
+<DD>A mint
+</DL>
