@@ -1,13 +1,10 @@
 # Navigation
-<style type="text/css">
-<!--
- .tab { margin-left: 40px; }
--->
-</style>
 ### [Home](Home)
+### [Build Process](Build-Process)
+### [CMake](CMake)
+### [Eigen](Eigen)
 
-<a class="tab" href="Classes">Classes</a>
-
+<hr />
 <details>
   <summary>
     <a href=Build-Process>Build Process</a>
