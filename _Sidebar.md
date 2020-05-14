@@ -1,4 +1,6 @@
 # Navigation
+:toc:
+
 ### [Home](Home)
 ### [Build Process](Build-Process)
 ### [CMake](CMake)
