@@ -34,7 +34,7 @@
 <DL>
 <details>
 <summary>
-<DT>Salad
+<DT><a href=test>Salad</a>
 </summary>
 <DD>Green stuff and dressing
 </details>
