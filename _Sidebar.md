@@ -1,7 +1,8 @@
 # Navigation
 [Home](Home)
 <details><summary>
-[Classes](classes)
+<a href=classes>
+Classes</a>
 </summary>
 + <details>
     <summary>
