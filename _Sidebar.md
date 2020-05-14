@@ -1,13 +1,12 @@
-:toc:
-
 # Navigation
-
 ### [Home](Home)
 ### [Build Process](Build-Process)
 ### [CMake](CMake)
 ### [Eigen](Eigen)
 
 <hr />
+
+## Topics
 <details>
   <summary>
     <a href=Build-Process>Build Process</a>
