@@ -16,8 +16,8 @@
           Basic
         </a>
       </summary>
-      <DD><a href=syntax>Syntax</a>
-      <DD><a href=syntax>Syntax</a>
+      <DD><a href=syntax><pre>    Syntax</pre></a><br/>
+      <DD><a href=syntax>Syntax</a><br/>
     </details>
 </details>
 </DL>
