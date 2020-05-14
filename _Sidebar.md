@@ -1,8 +1,8 @@
 # Navigation
-## [Home](Home)
-## [Build Process](Build-Process)
-## [CMake](CMake)
-## [Eigen](Eigen)
+[Home](Home)\
+[Build Process](Build-Process)\
+[CMake](CMake)\
+[Eigen](Eigen)<br/>
 
 <DL>
 <details>
