@@ -1,7 +1,6 @@
 # Navigation
 [Home](Home)
 <details><summary>
-
 [Classes](classes)
 </summary>
 + <details>
