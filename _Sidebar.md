@@ -1,6 +1,4 @@
-# Navigation
-### [Home](Home)
-## Topics
+# Topics
 <ul>
   <li><a href=Build-Process>Build Process</a>
   <li><a href=CMake>CMake</a>
@@ -19,8 +17,8 @@
         </a>
       </summary>
       <ul>
-        <li><a href=syntax>Syntax</a>
-        <li><a href=syntax>Syntax</a>
+        <DD><a href=syntax>Syntax</a>
+        <DD><a href=syntax>Syntax</a>
       </ul>
     </details>
 </details>
