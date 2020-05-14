@@ -23,14 +23,14 @@
   <summary>
     <a href=classes>Classes</a>
   </summary>
-    <details style="padding-left:20px">
-      <summary>
+    <details style="padding-left:40px">
+      <summary style="padding-left:40px">
         <a href=basic>
           Basic
         </a>
       </summary>
-      <a href=syntax>Syntax</a>
-      <a href=syntax>Syntax</a>
+      <a href=syntax>Syntax</a><dr>
+      <a href=syntax>Syntax</a><dr>
     </details>
 </details>
 
