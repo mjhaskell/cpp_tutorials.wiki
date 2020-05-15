@@ -42,15 +42,13 @@
   <dd>
     <details>
       <summary>
-        <a href=basic>
-          Basic
-        </a>
+        <a href=basic>Basic</a>
       </summary>
       <ul>
         <li><a href=syntax>Syntax</a>
         <li><a href=syntax>Syntax</a>
       </ul>
-    </details><br/>
+    </details>
     <details>
       <summary>
         <a href=intermediate>
