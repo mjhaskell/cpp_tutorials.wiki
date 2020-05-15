@@ -37,13 +37,14 @@
 <dl>
 <details>
   <summary>
-    <a href=classes>Classes</a>
+    Classes
   </summary>
   <dd>
     <details>
       <summary>
-        Basic<br/>
+        Basic
       </summary>
+      <br/>
       <ul>
         <li><a href=syntax>Syntax</a>
         <li><a href=syntax>Syntax</a>
