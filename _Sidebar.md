@@ -8,7 +8,7 @@
 <a href=Build-Process>Build Process</a><br/>
 <a href=CMake>CMake</a><br/>
 <a href=Eigen>Eigen</a><br/>
-<a href=Classes>Classes</a><br/>
+<a href="classes/basic/syntax">Classes</a><br/>
 
 <he/>
 <dl>
