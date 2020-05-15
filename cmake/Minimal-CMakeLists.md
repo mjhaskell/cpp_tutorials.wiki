@@ -101,7 +101,7 @@ add_executable(my_exe
     main.cpp
     src/my_class.cpp
     include/my_class.h
-	)
+    )
 ```
 
 If your project is using a library with compiled code, then you will 
