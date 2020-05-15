@@ -27,8 +27,7 @@
         <li><a href=syntax>Syntax</a>
         <li><a href=syntax>Syntax</a>
       </ul>
-    </details>
-  <dd>
+    </details><br/>
     <details>
       <summary>
         <a href=intermediate>
