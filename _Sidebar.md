@@ -21,19 +21,17 @@
       <summary>
         <a href=basic>
           Basic
-        </a><br/>
-        <a href=syntax>Syntax</a><br/>
-        <a href=syntax>Syntax</a>
+        </a>
       </summary>
       <ul>
         <li><a href=syntax>Syntax</a>
         <li><a href=syntax>Syntax</a>
       </ul>
-    </details>
+    </details><br/>
     <details>
       <summary>
         <a href=intermediate>
-          Basic
+          Intermediate
         </a>
       </summary>
       <ul>
@@ -45,7 +43,7 @@
     <details>
       <summary>
         <a href=advanced>
-          Basic
+          Advanced
         </a>
       </summary>
       <ul>
