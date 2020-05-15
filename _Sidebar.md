@@ -1,16 +1,39 @@
-# Topics
-1. [Build Process](Build-Process)\
-+ [CMake](CMake)\
-    + [Eigen](Eigen)\
-        - [Classes](classes/basic/syntax.md)
+# Navigation
+##### [Home](Home)
+<dl>
+<details>
+  <summary>
+    <a href=Build-Process>Build Process</a>
+  </summary>
+</details>
+</dl>
 
-<hr/>
-<a href=Build-Process>Build Process</a><br/>
-<a href=CMake>CMake</a><br/>
-<a href=Eigen>Eigen</a><br/>
-<a href="classes/basic/syntax">Classes</a><br/>
+<dl>
+<details>
+  <summary>
+    <a href=CMake>CMake</a>
+  </summary>
+</details>
+</dl>
 
-<he/>
+<dl>
+<details>
+  <summary>
+    <a href=Eigen>Eigen</a>
+  </summary>
+</details>
+</dl>
+
+<!--
+<dl>
+<details>
+  <summary>
+    <a href="classes/basic/syntax">Classes</a><br/>
+  </summary>
+</details>
+</dl>
+-->
+
 <dl>
 <details>
   <summary>
