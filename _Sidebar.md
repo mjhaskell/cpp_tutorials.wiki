@@ -42,7 +42,7 @@
   <dd>
     <details>
       <summary>
-        <a href=basic>Basic</a>
+        Basic<br/>
       </summary>
       <ul>
         <li><a href=syntax>Syntax</a>
