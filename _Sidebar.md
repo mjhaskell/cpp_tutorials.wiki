@@ -24,8 +24,8 @@
         </a>
       </summary>
       <ul>
-        <dd><a href=syntax>Syntax</a>
-        <dd><a href=syntax>Syntax</a>
+        <li><a href=syntax>Syntax</a>
+        <li><a href=syntax>Syntax</a>
       </ul>
     </details>
 </details>
