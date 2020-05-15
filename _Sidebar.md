@@ -47,8 +47,8 @@
 </details>
 -->
 
-
-<li class="sidebar-guide py-1 ">
+<ul>
+  <li class="sidebar-guide py-1 ">
     <details class="dropdown-withArrow details details-reset" open>
       <summary>
         <div class="d-flex flex-justify-between">
@@ -264,3 +264,4 @@
       
     </details>
   </li>
+</ul>
