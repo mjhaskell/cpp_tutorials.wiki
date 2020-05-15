@@ -3,8 +3,14 @@
 <dl>
 <details>
   <summary>
-    <a href=Build-Process>Build Process</a>
+    <a href=bp_home>Build Process</a>
   </summary>
+  <dd>
+  <ul>
+    <li><a href=Pre-Processing>Pre-Processing</a>
+    <li><a href=Compiling>Compiling</a>
+    <li><a href=Linking>Linking</a>
+  </ul>
 </details>
 </dl>
 
