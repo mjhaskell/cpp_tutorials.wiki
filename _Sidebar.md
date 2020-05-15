@@ -1,8 +1,8 @@
 # Topics
-[Build Process](Build-Process)\
-  [CMake](CMake)\
-    [Eigen](Eigen)\
-        [Classes](classes/basic/syntax.md)
+1. [Build Process](Build-Process)\
++ [CMake](CMake)\
+    + [Eigen](Eigen)\
+        - [Classes](classes/basic/syntax.md)
 
 <hr/>
 <a href=Build-Process>Build Process</a><br/>
