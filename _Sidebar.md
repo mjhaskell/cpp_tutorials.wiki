@@ -39,12 +39,12 @@
   <summary>
     Classes
   </summary>
+  <br/>
   <dd>
     <details>
       <summary>
         Basic
       </summary>
-      <br/>
       <ul>
         <li><a href=syntax>Syntax</a>
         <li><a href=syntax>Syntax</a>
