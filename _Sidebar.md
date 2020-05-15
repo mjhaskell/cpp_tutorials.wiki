@@ -28,6 +28,30 @@
         <li><a href=syntax>Syntax</a>
       </ul>
     </details>
+  <dd>
+    <details>
+      <summary>
+        <a href=intermediate>
+          Basic
+        </a>
+      </summary>
+      <ul>
+        <li><a href=operators>operators</a>
+        <li><a href=operators>operators</a>
+      </ul>
+    </details>
+<dd>
+    <details>
+      <summary>
+        <a href=advanced>
+          Basic
+        </a>
+      </summary>
+      <ul>
+        <li><a href=Move-Semantics>move semantics</a>
+        <li><a href=Move-Semantics>move semantics</a>
+      </ul>
+    </details>
 </details>
 </DL>
 
