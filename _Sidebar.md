@@ -16,15 +16,17 @@
   <summary>
     <a href=classes>Classes</a>
   </summary>
-  <dt>
+  <dd>
     <details>
       <summary>
         <a href=basic>
           Basic
         </a>
       </summary>
+      <ul>
         <dd><a href=syntax>Syntax</a>
         <dd><a href=syntax>Syntax</a>
+      </ul>
     </details>
 </details>
 </DL>
