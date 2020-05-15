@@ -2,7 +2,7 @@
 #### [Build Process](Build-Process)
 #### [CMake](CMake)
 #### [Eigen](Eigen)
-#### [Classes](classes/basic/basic)
+#### [Classes](classes/basic/syntax)
 
 <hr/>
 <a href=Build-Process>Build Process</a><br/>
