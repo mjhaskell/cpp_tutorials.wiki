@@ -98,9 +98,9 @@ should be listed in this function. You can use multiple lines to keep
 things more readable. Here is an example:
 ```cmake
 add_executable(my_exe
-	main.cpp
-	src/my_class.cpp
-	include/my_class.h
+    main.cpp
+    src/my_class.cpp
+    include/my_class.h
 	)
 ```
 
