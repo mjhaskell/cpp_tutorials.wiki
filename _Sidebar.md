@@ -39,7 +39,6 @@
   <summary>
     Classes
   </summary>
-  <br/>
   <dd>
     <details>
       <summary>
