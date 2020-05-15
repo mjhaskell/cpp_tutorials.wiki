@@ -21,7 +21,9 @@
       <summary>
         <a href=basic>
           Basic
-        </a>
+        </a><br/>
+        <a href=syntax>Syntax</a><br/>
+        <a href=syntax>Syntax</a>
       </summary>
       <ul>
         <li><a href=syntax>Syntax</a>
