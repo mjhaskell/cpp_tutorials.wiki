@@ -1,7 +1,7 @@
 # Topics
-[Build Process](Build-Process)
-  [CMake](CMake)
-    [Eigen](Eigen)
+[Build Process](Build-Process)\
+  [CMake](CMake)\
+    [Eigen](Eigen)\
         [Classes](classes/basic/syntax.md)
 
 <hr/>
