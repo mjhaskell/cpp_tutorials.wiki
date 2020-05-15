@@ -2,10 +2,10 @@
 #### [Build Process](Build-Process)
 #### [CMake](CMake)
 #### [Eigen](Eigen)
-#### [Classes](classes/basic/syntax.md)
+####    [Classes](classes/basic/syntax.md)
 
 <hr/>
-    <a href=Build-Process>Build Process</a><br/>
+<a href=Build-Process>Build Process</a><br/>
 <a href=CMake>CMake</a><br/>
 <a href=Eigen>Eigen</a><br/>
 <a href="classes/basic/syntax">Classes</a><br/>
