@@ -45,6 +45,15 @@
   <summary>
     <a href=Eigen>Eigen</a>
   </summary>
+  <dd>
+  <ul>
+    <li><a href=Installation>Installation</a>
+    <li><a href=Basic-Syntax>Basic-Syntax</a>
+    <li><a href=Initialization>Initialization</a>
+    <li><a href=Accessing-Elements>Accessing-Elements</a>
+    <li><a href=Matrix-Operations>Matrix-Operations</a>
+    <li><a href=Warnings>Warnings</a>
+  </ul>
 </details>
 </dl>
 
