@@ -50,7 +50,7 @@ class MyInt
 {
     int value = 0;
 public:
-    void setValue(int new_value);
+    void setValue(int val);
     int getValue();
 };
 ```
@@ -60,9 +60,9 @@ public:
 ```cpp
 #include "my_int.hpp"
 
-void MyInt::setValue(int new_value)
+void MyInt::setValue(int val)
 {
-    value = new_value;
+    value = val;
 }
 
 int MyInt::getValue()
