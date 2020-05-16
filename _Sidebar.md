@@ -67,8 +67,11 @@
   <details>
     <summary>Basic</summary>
     <ul>
-      <li><a href=syntax>Syntax</a>
-      <li><a href=syntax>Syntax</a>
+      <li><a href=Defining-A-Class>Defining A Class</a>
+      <li><a href=Members>Members</a>
+      <li><a href=Encapsulation>Encapsulation</a>
+      <li><a href=Constructors>Constructors</a>
+      <li><a href=Destructors>Destructors</a>
     </ul>
   </details>
   <details>
