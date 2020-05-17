@@ -1,11 +1,12 @@
 # Navigation
 #### [Home](Home)
-<dl>
-<details open>
-  <summary>
+<!-- BUILD PROCESS -->
+<dl> <!-- This starts description list (no bullets or other icons -->
+<details open> <!-- This creates a dropdown list -->
+  <summary> <!-- This is what the dropdown list displays before exanding -->
     <a href=Build-Process>Build Process</a>
-  </summary>
-  <dd>
+  </summary> <!-- Everything after this point is hidden until expanded -->
+  <dd> <!-- This is a dl item that indents what follows -->
   <ul>
     <li><a href=Pre‐Processing>Pre-Processing</a>
     <li><a href=Compiling>Compiling</a>
@@ -14,60 +15,79 @@
 </details>
 </dl>
 
+<!-- CMAKE -->
 <dl>
 <details>
   <summary>
     <a href=CMake>CMake</a>
   </summary>
+  <dd>
+  <details>
+    <summary>Basic</summary>
+    <ul>
+      <li><a href=Using-CMake>Using CMake</a>
+      <li><a href=Minimal-CMakeLists>Minimal CMakeLists.txt</a>
+    </ul>
+  </details>
+  <details>
+    <summary>Advanced</summary>
+    <ul>
+      <li><a href=Arguments>TODO</a>
+      <li><a href=Functions>TODO</a>
+    </ul>
+  </details>
 </details>
 </dl>
 
+<!-- EIGEN -->
 <dl>
 <details>
   <summary>
     <a href=Eigen>Eigen</a>
   </summary>
+  <dd>
+  <ul>
+    <li><a href=Installation>Installation</a>
+    <li><a href=Basic-Syntax>Basic-Syntax</a>
+    <li><a href=Initialization>Initialization</a>
+    <li><a href=Accessing-Elements>Accessing-Elements</a>
+    <li><a href=Matrix-Operations>Matrix-Operations</a>
+    <li><a href=Warnings>Warnings</a>
+  </ul>
 </details>
 </dl>
 
+<!-- CLASSES -->
 <dl>
 <details>
   <summary>
-    Classes
+   <a href=Classes>Classes</a>
   </summary>
   <dd>
-    <details>
-      <summary>
-        Basic
-      </summary>
-      <ul>
-        <li><a href=syntax>Syntax</a>
-        <li><a href=syntax>Syntax</a>
-      </ul>
-    </details>
-    <details>
-      <summary>
-        <a href=intermediate>
-          Intermediate
-        </a>
-      </summary>
-      <ul>
-        <li><a href=operators>operators</a>
-        <li><a href=operators>operators</a>
-      </ul>
-    </details>
-<dd>
-    <details>
-      <summary>
-        <a href=advanced>
-          Advanced
-        </a>
-      </summary>
-      <ul>
-        <li><a href=Move-Semantics>move semantics</a>
-        <li><a href=Move-Semantics>move semantics</a>
-      </ul>
-    </details>
+  <details>
+    <summary>Basic</summary>
+    <ul>
+      <li><a href=Defining-A-Class>Defining A Class</a>
+      <li><a href=Members>Members</a>
+      <li><a href=Encapsulation>Encapsulation</a>
+      <li><a href=Constructors>Constructors</a>
+      <li><a href=Destructors>Destructors</a>
+    </ul>
+  </details>
+  <details>
+    <summary>Intermediate</summary>
+    <ul>
+      <li><a href=operators>operators</a>
+      <li><a href=operators>operators</a>
+    </ul>
+  </details>
+  <details>
+    <summary>Advanced</summary>
+    <ul>
+      <li><a href=Move-Semantics>move semantics</a>
+      <li><a href=Move-Semantics>move semantics</a>
+    </ul>
+  </details>
 </details>
 </DL>
 
