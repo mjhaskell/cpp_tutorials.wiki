@@ -134,10 +134,8 @@ source files (including the one with `main`) go inside of a `src` folder.
   <a href=Members>Next: Members</a> 
 </p>
 
-<span class="left">
-  <a href=Classes>Back: Classes</a>
-</span>
-<span class="right">
+<a href=Classes>Back: Classes</a> 
+<span>
   <a href=Members>Next: Members</a> 
 </span>
 
