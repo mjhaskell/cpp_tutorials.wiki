@@ -116,7 +116,7 @@ large files trying to find all of the member functions and variables.
  Most often, header files go in an `include` directory inside of a project and 
 source files (including the one with `main`) go inside of a `src` folder.
 
-<table>
+<table style="width: 100%;">
 <tr>
   <td align="left">
    <a href=Classes>Back: Classes</a>
@@ -127,15 +127,10 @@ source files (including the one with `main`) go inside of a `src` folder.
 </tr>
 </table>
 
-<p align="left">
+<p style="display:inline">
   <a href=Classes>Back: Classes</a>
 </p>
 <p align="Right">
   <a href=Members>Next: Members</a> 
 </p>
-
-<a href=Classes>Back: Classes</a> 
-<span>
-  <a href=Members>Next: Members</a> 
-</span>
 
