@@ -7,18 +7,17 @@ types, loops (do, while, if, for), and functions.
 Feel free to report any issues you might find or provide suggestions to make 
 this repository more useful! :)
 
-## Navigation
-See individual directories for presentations on that topic. Each directory 
-should have a README file that contains the presentation; these should display 
-automatically when accessed through your browser. Some of the directories 
-contain example code files to try and create an interactive process. 
+## How to Use
+This is the wiki for the
+[cpp_tutorials](https://github.com/mjhaskell/cpp_tutorials) repository. This 
+wiki contains presentations for the various topics listed on the right in the
+navigation sidebar. The folder structure for this wiki should match the
+structure of the actual repository. The repository contains example code to
+accompany the presentations in this wiki. I would suggest cloning the
+repository and keeping the wiki open side-by-side so that you can follow along
+with the presentations while trying things out for yourself in an IDE. I find
+that the best way to learn and remember is to experiment with the code on your
+own. Also, if you have any questions that are not answered in these
+presentations, you might be able to answer them yourself by just trying it in
+code.
 
-## Order
-Some of the topics are useful to learn before others. I would recommend 
-following this order:
-
-  1. [Build Process](build_process)
-  2. [CMake](cmake)
-  3. [Classes (Basic)](classes_basic)
-  4. [Eigen](eigen)
-  5. [Classes (Advanced)](classes_advanced)
