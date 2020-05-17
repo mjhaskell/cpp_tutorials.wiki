@@ -122,7 +122,7 @@ source files (including the one with `main`) go inside of a `src` folder.
    <a href=Classes>Back: Classes</a>
   </td>
   <td align="center">
-   <pre>        Quick Navigation        </pre>
+   <pre>     Quick Navigation     </pre>
   </td>
   <td align="right">
    <a href=Members>Next: Members</a> 
@@ -130,6 +130,6 @@ source files (including the one with `main`) go inside of a `src` folder.
 </tr>
 </table>
 
-[Back: Classes](Classes)   |   [Home](Home)   |   [Next: Members](Members)
- :------------------------ | :--------------: | -------------------------- :
+| [Back: Classes](Classes) | [Home](Home) | [Next: Members](Members) |
+| :----------------------- | :----------: | -----------------------: |
 
