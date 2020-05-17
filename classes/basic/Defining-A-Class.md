@@ -4,13 +4,16 @@ class MyInt
 {
     int value = 0;
 public:
-    void setValue(int new_value) { value = new_value; }
+    void setValue(int val) { value = val; }
     int getValue() { return value; }
-}; // end of class definition
+};
 ```
+
+**NOTE: make sure to end class definitions with a semi-colon!**
 
 Try to guess what the output would be from the following script before clicking
 to expand it.
+
 <details>
   <summary>Click to see output:
 
@@ -43,8 +46,6 @@ functions that allow the user to get or set `value`. The main function declared
 an instance of the `MyInt` class called `i`, returned 0 with the 1st 
 `getValue()` call (because we defined that behavior in the class), and then set
 the value to 9 with `setValue()`. This example should build and run just fine.
-
-**NOTE: make sure to end class definitions with a semi-colon!**
 
 Now let's look at how to separate class definitions into different files. Just 
 like you can do forward declarations of functions before actually defining the 
@@ -91,9 +92,27 @@ int MyInt::getValue()
 This will behave exactly the same as before now that we have defined the 
 member functions outside of the class. Notice that we have to use similar 
 syntax to namespaces to do so: `MyInt::setValue`. This is to set the scope of 
-the function we are defining to be part of the class. Now you should be able to 
-see how just class definition could be isolated into a header file and then the 
-actual member function definitions could happen in a separate cpp file. One
-thing to note is that the cpp file would have to `#include` the header file to 
-copy the forward declarations in the pre-processor build step.
+the function we are defining to be part of the class. Hopefully it is clear to
+see how to separate a class definition into a header and source file
+(`my_int.hpp` and `my_int.cpp` here).
+
+**Note: Make sure to `#include` the header file in the source file so that the
+linker knows the 2 files are together.**
+
+Classes can be completely defined in a header file alone; however, it is more
+common to have all of the function definitions for a class to be separated out
+into a source file for the class as its own file. Actually, a class could be
+defined in the same file as the `main` function, but creating both a header file
+and source file for a class is better organization. A header file works as great
+documentation because you can quickly see all of the variables and functions 
+that are part of the class without having to read through all of the
+implementation details...so you should try to make function names descriptive 
+enough so that it is clear to know what they are doing without having to look at
+the implementation. At first I thought it was strange to have header files, but
+I now find it quite useful when trying to understand someone else's code and I
+even wish Python had some sort of equivalent so I didn't have to scroll through
+large files trying to find all of the member functions and variables.
+
+ Most often, header files go in an `include` directory inside of a project and 
+source files (including the one with `main`) go inside of a `src` folder.
 

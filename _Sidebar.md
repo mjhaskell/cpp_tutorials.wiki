@@ -61,7 +61,7 @@
 <dl>
 <details>
   <summary>
-    Classes
+   <a href=Classes>Classes</a>
   </summary>
   <dd>
   <details>

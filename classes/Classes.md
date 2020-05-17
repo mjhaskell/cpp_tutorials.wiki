@@ -16,7 +16,7 @@ with 3 numbers. `push_back()` is a member method of the `vector` class, meaning
 that you can call this method from an object. In this case `push_back()` 
 appends an aditional value to `vec`. `size` is another member function that 
 simply returns the value of a member variable that is private (hidden) from 
-the end user. We will learn more about all if this throughout this document, so 
+the end user. We will learn more about all if this throughout this wiki, so 
 don't worry if any of these concepts seem fuzzy right now.
 
 Classes can store variables (data) and have functions that use and/or 
@@ -28,10 +28,18 @@ benefit of keeping individual files shorter and easier to parse.
 After that basic introduction, we can start to discuss in more detail the 
 properties and capabilities of classes. Here are some things we will look at:
 
-  1. [Defining a Class](#defining-a-class)
-  2. [Member Variables](#member-variables)
-  3. [Member Functions](#member-functions)
-  4. [Encapsulation](#encapsulation)
-  5. [Constructors](#constructors)
-  6. [Destructors](#destructors)
+Basic:
+  1. [Defining a Class](Defining-A-Class)
+  2. [Members](Members)
+  3. [Encapsulation](Encapsulation)
+  4. [Constructors](Constructors)
+  5. [Destructors](Destructors)
+
+Intermediate:
+  1. [Overloading Operators](Overloading-Operators)
+  2. [Inheritance](Inheritance)
+  3. [Polymorphism](Polymorphism)
+
+Advanced:
+  1. [TODO]()
 
