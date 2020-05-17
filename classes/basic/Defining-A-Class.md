@@ -122,7 +122,7 @@ source files (including the one with `main`) go inside of a `src` folder.
    <a href=Classes>Back: Classes</a>
   </td>
   <td align="center">
-    Quick Navigation
+   <code>        Quick Navigation        </code>
   </td>
   <td align="right">
    <a href=Members>Next: Members</a> 
