@@ -116,3 +116,5 @@ large files trying to find all of the member functions and variables.
  Most often, header files go in an `include` directory inside of a project and 
 source files (including the one with `main`) go inside of a `src` folder.
 
+<a href=Classes>&lt- Back: Classes</a>
+<a align="right" href=Members>Next: Members -&gt</a>
