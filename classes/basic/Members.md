@@ -121,3 +121,17 @@ readability AND you would have to remember to call this funtion yourself every
 time you updated the dimensions of the rectangle. Hopefully you can see how 
 `classes` with member functions can be very useful.
 
+<table style="width: 100%;">
+<tr>
+  <td align="left">
+   <a href=Defining-A-Class>Back: Defining A Class</a>
+  </td>
+  <td align="center">
+   <a href=Home>Home</a>
+  </td>
+  <td align="right">
+   <a href=Encapsulation>Next: Encapsulation</a> 
+  </td>
+</tr>
+</table>
+

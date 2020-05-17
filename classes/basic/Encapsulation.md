@@ -156,3 +156,17 @@ they can just look in the header file. This may be a little exaggerated, but I
 have been frustated several times trying to read code that didn't do this - not 
 fun!
 
+<table style="width: 100%;">
+<tr>
+  <td align="left">
+   <a href=Members>Back: Members</a>
+  </td>
+  <td align="center">
+   <a href=Home>Home</a>
+  </td>
+  <td align="right">
+   <a href=Constructors>Next: Constructors</a> 
+  </td>
+</tr>
+</table>
+

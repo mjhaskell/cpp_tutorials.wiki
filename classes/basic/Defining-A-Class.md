@@ -119,13 +119,13 @@ source files (including the one with `main`) go inside of a `src` folder.
 <table style="width: 100%;">
 <tr>
   <td align="left">
-   <a href=Classes>Back: Classes     </a>
+   <a href=Classes>Back: Classes</a>
   </td>
   <td align="center">
-   <a href=Home>     Home     </pre>
+   <a href=Home>Home</a>
   </td>
   <td align="right">
-   <a href=Members>     Next: Members</a> 
+   <a href=Members>Next: Members</a> 
   </td>
 </tr>
 </table>

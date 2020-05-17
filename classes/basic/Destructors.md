@@ -77,3 +77,17 @@ function ends. Then the destructor for `rect` will be called. Actually, when a
 function or loop ends, all of the variables in that scope will be destructed in 
 reverse order of being constructed.
 
+<table style="width: 100%;">
+<tr>
+  <td align="left">
+   <a href=Constructors>Back: Constructors</a>
+  </td>
+  <td align="center">
+   <a href=Home>Home</a>
+  </td>
+  <td align="right">
+   <a href=Classes>Next: Classes</a> 
+  </td>
+</tr>
+</table>
+

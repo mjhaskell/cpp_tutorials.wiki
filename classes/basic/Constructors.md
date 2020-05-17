@@ -168,3 +168,17 @@ all member variables to a default value that makes sense, which avoids
 unexpected behavior. Multiple constructors can be defined as long as they take 
 different arguments, just like regular functions.
 
+<table style="width: 100%;">
+<tr>
+  <td align="left">
+   <a href=Encapsulation>Back: Encapsulation</a>
+  </td>
+  <td align="center">
+   <a href=Home>Home</a>
+  </td>
+  <td align="right">
+   <a href=Destructors>Next: Destructors</a> 
+  </td>
+</tr>
+</table>
+
