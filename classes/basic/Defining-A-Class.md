@@ -11,6 +11,11 @@ public:
 
 **NOTE: make sure to end class definitions with a semi-colon!**
 
+You can see that there isn't much to creating a basic class. We had to give it
+a name, `MyInt`, and then everything we defined inside of the `{};` belonged to 
+the class. The class contains an int called `value` and 2 functions that allow 
+the user to get or set `value`.
+
 Try to guess what the output would be from the following script before clicking
 to expand it.
 
@@ -38,14 +43,9 @@ Value is 9
 ```
 </details>
 
-For simplicity here, I left everything together rather than separating it out 
-into 3 files. You can see that there isn't much to creating a basic class. We 
-had to give it a name, `MyInt`, and then everything we defined inside of the 
-`{}` belonged to the class. The class contains an int called `value` and 2 
-functions that allow the user to get or set `value`. The main function declared 
-an instance of the `MyInt` class called `i`, returned 0 with the 1st 
-`getValue()` call (because we defined that behavior in the class), and then set
-the value to 9 with `setValue()`. This example should build and run just fine.
+The `main` function declared an instance of the `MyInt` class called `i`, 
+returned 0 with the 1st `getValue()` call (because we defined that behavior in 
+the class), and then set the value to 9 with `setValue()`.
 
 Now let's look at how to separate class definitions into different files. Just 
 like you can do forward declarations of functions before actually defining the 

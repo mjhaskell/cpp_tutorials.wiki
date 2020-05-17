@@ -7,22 +7,59 @@ to hide all (or many) member variables of a class from the end user. This is to
 prevent the data from being used incorrectly, and potentially to hide 
 proprietary information. Let's modify our last main script to see this:
 ```cpp
+class Rectangle // class definition from last section
+{
+public:
+    double width;
+    double height;
+    double area;
+    double perimeter;
+
+    void setDimensions(double w, double h)
+    {
+        width = w;
+        height = h;
+        area = width * height;
+        perimeter = 2*width + 2*height;
+    }
+    double getArea() { return area; }
+    double getPerimeter() { return perimeter; }
+};
+```
+
+<details>
+  <summary>Click to see output:
+
+```cpp
+#include <iostream>
+
 int main(int argc, char** argv)
 {
     Rectangle rect;
-    rect.setDimentions(2.5, 2);
+    rect.setDimensions(2.5, 2);
 
-    double A = rect.getArea();      // A is 5
-    double P = rect.getPerimeter(); // P is 9
+    double A = rect.getArea(); // A is 5 like before
+    double P = rect.getPerimeter(); // P is 9 like before
 
     rect.width = 20; // valid because width is a public member variable
 
-    A = rect.getArea(); // A is still 5, why didn't it change?
-    rect.perimeter = 999; // valid operation but it makes no sense
+    A = rect.getArea();
+    rect.perimeter = 999;
+    P = rect.getPerimeter();
+
+    std::cout << "Area is " << A << std::endl;
+    std::cout << "Perimeter is " << P << std::endl;
 
     return 0;
 }
 ```
+  </summary>
+
+```
+Area is 5.0
+Perimeter is 999.0
+```
+</details>
 
 So the word `public` means that member variables and functions can be accessed 
 outside of the class (which is inside the main loop in this case). Well we 
@@ -43,7 +80,7 @@ private:
     double _perimeter;
 
 public:
-    void setDimentions(double w, double h)
+    void setDimensions(double w, double h)
     {
         _width = w;
         _height = h;
@@ -53,24 +90,42 @@ public:
     double getArea() { return _area; }
     double getPerimeter() { return _perimeter; }
 };
+```
+
+<details>
+  <summary>Click to see output:
+
+```cpp
+#include <iostream>
 
 int main(int argc, char** argv)
 {
     Rectangle rect;
-    rect.setDimentions(2.5, 2);
+    rect.setDimensions(2.5, 2);
 
     double A = rect.getArea();      // A is 5
     double P = rect.getPerimeter(); // P is 9
 
 //    rect.width = 20; // invalid because width is private
-    rect.setDimentions(20, 2); // valid way to update width
+    rect.setDimensions(20, 2); // valid way to update width
 
-    A = rect.getArea(); // A is now 40
-//    P = rect.perimeter; // invalid - perimeter was updated, but it's private
+    A = rect.getArea();
+//    P = rect.perimeter; // invalid - perimeter is private
+    P = rect.getPerimeter();
+
+    std::cout << "Area is " << A << std::endl;
+    std::cout << "Perimeter is " << P << std::endl;
 
     return 0;
 }
 ```
+  </summary>
+
+```
+Area is 40.0
+Perimeter is 44.0
+```
+</details>
 
 By making the member variables private, we have encapsulated the data. Now the 
 interface with our class should work as expected, even if it doesn't have all 

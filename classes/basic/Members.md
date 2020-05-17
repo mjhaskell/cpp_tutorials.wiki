@@ -8,6 +8,13 @@ struct Rectangle
     double width;
     double height;
 };
+```
+
+<details>
+  <summary>Click to see output:
+
+```cpp
+#include <iostream>
 
 int main(int argc, char** argv)
 {
@@ -15,11 +22,23 @@ int main(int argc, char** argv)
     rect.width = 2.5;
     rect.height = 2;
 
-    double area = rect.width * rect.height; // area is 5
+    double area = rect.width * rect.height;
+
+    std::cout << "Width is " << rect.width << std::endl;
+    std::cout << "Height is " << rect.height << std::endl;
+    std::cout << "Area is " << area << std::endl;
 
     return 0;
 }
 ```
+  </summary>
+
+```
+Width is 2.5
+Height is 2.0
+Area is 5.0
+```
+</details>
 
 Notice that I used a `struct` rather than a `class` here. These 2 data types 
 are basically the same with 1 minor difference that we will discuss later. So 
@@ -46,7 +65,7 @@ public:
     double area;
     double perimeter;
 
-    void setDimentions(double w, double h)
+    void setDimensions(double w, double h)
     {
         width = w;
         height = h;
@@ -56,18 +75,37 @@ public:
     double getArea() { return area; }
     double getPerimeter() { return perimeter; }
 };
+```
 
+<details>
+  <summary>Click to see output:
+
+```cpp
 int main(int argc, char** argv)
 {
     Rectangle rect;
-    rect.setDimentions(2.5, 2);
+    rect.setDimensions(2.5, 2);
 
-    double A = rect.getArea();      // A is 5
-    double P = rect.getPerimeter(); // P is 9
+    double A = rect.getArea();
+    double P = rect.getPerimeter();
+
+    std::cout << "Width is " << rect.width << std::endl;
+    std::cout << "Height is " << rect.height << std::endl;
+    std::cout << "Area is " << A << std::endl;
+    std::cout << "Perimeter is " << P << std::endl;
 
     return 0;
 }
 ```
+  </summary>
+
+```
+Width is 2.5
+Height is 2.0
+Area is 5.0
+Perimeter is 9.0
+```
+</details>
 
 Now our Rectangle is a `class` rather than a `struct` with 4 member variables 
 and 3 member functions. The end user no longer has to remember area and 

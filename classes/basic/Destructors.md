@@ -5,8 +5,8 @@ has to do with pointers and dynamic memory, which is a topic for a different
 time. Just know that if the class ever calls `new` or some function with 
 `alloc()`, then there needs to be a matching call of `delete` or `dealloc()`. 
 These often go in the destructor. There are other times where you might want a 
-non-empty destructor, but that is project dependent. Here is the syntax for an 
-empty destructor:
+non-empty destructor, but that is project dependent. Here is the syntax for a
+destructor:
 ```cpp
 class Rectangle
 {
@@ -19,9 +19,9 @@ public:
     {
         // don't need to do anything because we didn't allocate memory
         // can do other things like save data to a file or print something
-        // std::cout << "[Rectangle] called destructor.\n";
+        std::cout << "[Rectangle] called destructor" << std::endl;
     }
-    void setDimentions(double w, double h)
+    void setDimensions(double w, double h)
     {
         _width = w;
         _height = h;
@@ -42,16 +42,30 @@ private:
     double _area;
     double _perimeter;
 };
+```
 
+<details>
+  <summary>Click to see output:
+
+```cpp
 int main(int argc, char** argv)
 {
     Rectangle rect{2.5, 2};
 
     double A = rect.getArea(); // A is 5 like we would expect
 
+    std::cout << "Returning 0" << std::endl; 
     return 0;
+    // this is when the destructor would be called for A and then rect
 }
 ```
+  </summary>
+
+```
+Returning 0
+[Rectangle] called destructor
+```
+</details>
 
 As you can see, the destructor has the same name as the class except with a ~ 
 before the name. If you want to test when/if the destructor is called, you can 

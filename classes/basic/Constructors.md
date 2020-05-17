@@ -1,3 +1,25 @@
+```cpp
+class Rectangle // class from last section
+{
+private:
+    double _width;
+    double _height;
+    double _area;
+    double _perimeter;
+
+public:
+    void setDimensions(double w, double h)
+    {
+        _width = w;
+        _height = h;
+        _area = _width * _height;
+        _perimeter = 2*_width + 2*_height;
+    }
+    double getArea() { return _area; }
+    double getPerimeter() { return _perimeter; }
+};
+```
+
 Now let's address another issue that still exists with `Rectangle`. What would 
 happen in this scenario?
 ```cpp
@@ -32,7 +54,7 @@ public:
         _area = 0;
         _perimeter = 0;
     }
-    void setDimentions(double w, double h)
+    void setDimensions(double w, double h)
     {
         _width = w;
         _height = h;
@@ -97,7 +119,7 @@ public:
     {
         update();
     }
-    void setDimentions(double w, double h)
+    void setDimensions(double w, double h)
     {
         _width = w;
         _height = h;
@@ -123,7 +145,9 @@ private:
     double _area;
     double _perimeter;
 };
+```
 
+```cpp
 int main(int argc, char** argv)
 {
     Rectangle rect{2.5, 2};
