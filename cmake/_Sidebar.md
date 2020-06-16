@@ -13,10 +13,8 @@
     <li><a href=Linking>Linking</a>
   </ul>
 </details>
-</dl>
 
 <!-- CMAKE -->
-<dl>
 <details open>
   <summary>
     <a href=CMake>CMake</a>
@@ -37,28 +35,8 @@
     </ul>
   </details>
 </details>
-</dl>
-
-<!-- EIGEN -->
-<dl>
-<details>
-  <summary>
-    <a href=Eigen>Eigen</a>
-  </summary>
-  <dd>
-  <ul>
-    <li><a href=Installation>Installation</a>
-    <li><a href=Basic-Syntax>Basic-Syntax</a>
-    <li><a href=Initialization>Initialization</a>
-    <li><a href=Accessing-Elements>Accessing-Elements</a>
-    <li><a href=Matrix-Operations>Matrix-Operations</a>
-    <li><a href=Warnings>Warnings</a>
-  </ul>
-</details>
-</dl>
 
 <!-- CLASSES -->
-<dl>
 <details>
   <summary>
    <a href=Classes>Classes</a>
@@ -89,5 +67,45 @@
     </ul>
   </details>
 </details>
-</DL>
 
+<!-- EIGEN -->
+<details>
+  <summary>
+   <a href=Eigen>Eigen</a>
+  </summary>
+  <dd>
+  <ul>
+   <li><a href=Installation>Installation</a>
+   <li><a href=Basic-Syntax>Basic-Syntax</a>
+   <li><a href=Initialization>Initialization</a>
+   <li><a href=Accessing-Elements>Accessing-Elements</a>
+   <li><a href=Matrix-Operations>Matrix-Operations</a>
+   <li><a href=Warnings>Warnings</a>
+  </ul>
+</details>
+
+<!-- KEYWORDS -->
+<details>
+  <summary>
+   <a href=Keywords>Keywords</a>
+  </summary>
+  <dd>
+  <ul>
+   <li><a href=const>const</a>
+  </ul>
+</details>
+
+<!-- TEMPLATES -->
+<details>
+  <summary>
+   <a href=Templates>Templates</a>
+  </summary>
+  <dd>
+  <ul>
+   <li><a href=Template-Classes>Template Classes</a>
+   <li><a href=Template-Functions>Template Functions</a>
+   <li><a href=Template-Variables>Template Variables</a>
+  </ul>
+</details>
+
+</dl> <!-- End description list from top of file -->
