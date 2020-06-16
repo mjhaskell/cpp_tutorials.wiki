@@ -57,6 +57,6 @@ need to explicitly be specified.
 ## Topics
 The following presentations are aimed to help you understand how to write your own templates
 rather than just use templates from the STL:
-  - [Template Classes](Template-Classes.md)
-  - [Template Functions](Template-Functions.md)
-  - [Template Classes](Template-Classes.md)
+  - [Template Classes](Template-Classes)
+  - [Template Functions](Template-Functions)
+  - [Template Classes](Template-Classes)
