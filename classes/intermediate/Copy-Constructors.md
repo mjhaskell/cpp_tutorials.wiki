@@ -32,9 +32,6 @@ public:
   MyInt();
   MyInt(int val);
   MyInt(const MyInt& other);
-
-  void setValue(int val) { _value = val; }
-  int getValue() const { return _value; }
 }
 ```
   </td>
@@ -44,19 +41,22 @@ public:
 #include <iostream>
 #include "my_int.hpp"
 
+using namespace std;
+
 MyInt::MyInt() : _value{0}
 {
-  std::cout << "[MyInt] Default constructor" << std::endl;
+  cout << "Default constructor" << endl;
 }
 
 MyInt::MyInt(int val) : _value{val}
 {
-  std::cout << "[MyInt] Constructor with args" << std::endl;
+  cout << "Constructor with args" << endl;
 }
 
-MyInt::MyInt(const MyInt& other) : _value{other._value}
+MyInt::MyInt(const MyInt& other) :
+  _value{other._value}
 {
-  std::cout << "[MyInt] Copy constructor" << std::endl;
+  cout << "Copy constructor" << endl;
 }
 ```
   </td>
@@ -85,12 +85,11 @@ int main()
   </summary>
 
 ```
-[MyInt] Constructor with args
-[MyInt] Default constructor
-[MyInt] Copy constructor
-[MyInt] Copy constructor
-[MyInt] Constructor with args
-[MyInt] Default constructor
+Constructor with args
+Default constructor
+Copy constructor
+Copy constructor
+Constructor with args
+Default constructor
 ```
 </details>
-
