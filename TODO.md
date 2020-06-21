@@ -1,0 +1,22 @@
+  - decltype
+  - auto
+  - constexpr
+  - operator overloading
+  - virtual
+  - static
+  - inheritance
+  - polymorphism
+  - unit testing
+  - assert vs static_assert
+  - typedef
+  - using declarations
+  - namespaces
+  - implicit
+  - explicit
+  - volatile
+  - pointers
+  - smart pointers
+  - memory management (stack vs heap)
+  - references
+  - move symantics
+  - swap
