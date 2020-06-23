@@ -164,7 +164,7 @@ looks like:
   <td align="center"><b>my_vector.tpp</b></td>
 </tr>
 <tr>
-  <td style="vertical-align:top">
+  <td valign="top">
 
 ```cpp
 #ifndef MY_VECTOR_HPP
