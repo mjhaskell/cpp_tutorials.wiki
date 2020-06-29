@@ -20,7 +20,7 @@ public:
 };
 ```
 
-Now let's address another issue that still exists with `Rectangle`. What would 
+Now let's address another issue that still exists with `Rectangle`. What would
 happen in this scenario?
 ```cpp
 int main(int argc, char** argv)
@@ -33,17 +33,17 @@ int main(int argc, char** argv)
 }
 ```
 
-This is somewhat of a trick question because none of the member variables were 
-initialized. Memory locations would have been allocated for the 4 member 
-variables, but their current value would be whatever existed in memory before 
-running your program...so the answer is that A would be garbage. And it would 
-most likely be a different value every time you ran the program. To fix this 
-issue, we could just set each member varialbe to 0 in the class definition. A 
-better approach is to define a constructor (i.e. a function that is called when 
-an instance of your class is created). A constructor specifies how to 
-initialize your class. In fact, without you even knowing it, a default 
-constructor was created for `Rectangle` allowing it to be used. The default 
-constructor in most cases will likely not be sufficient. So here is how to 
+This is somewhat of a trick question because none of the member variables were
+initialized. Memory locations would have been allocated for the 4 member
+variables, but their current value would be whatever existed in memory before
+running your program...so the answer is that A would be garbage. And it would
+most likely be a different value every time you ran the program. To fix this
+issue, we could just set each member varialbe to 0 in the class definition. A
+better approach is to define a constructor (i.e. a function that is called when
+an instance of your class is created). A constructor specifies how to
+initialize your class. In fact, without you even knowing it, a default
+constructor was created for `Rectangle` allowing it to be used. The default
+constructor in most cases will likely not be sufficient. So here is how to
 define one:
 ```cpp
 class Rectangle
@@ -72,35 +72,35 @@ private:
 };
 ```
 
-The syntax for a constructor is a bit different than other functions. First, 
-the name of a constructor must match the name of your class. Second, there is 
-no return type (not even void). Lastly, you can use an initializer list to 
+The syntax for a constructor is a bit different than other functions. First,
+the name of a constructor must match the name of your class. Second, there is
+no return type (not even void). Lastly, you can use an initializer list to
 instantiate member variables. This happens before the function definition and
-after using a colon, and each variable initialized here is separated with a 
-comma (except no comma after the last variable). In this example, half of the 
+after using a colon, and each variable initialized here is separated with a
+comma (except no comma after the last variable). In this example, half of the
 member variables were set in the initializer list and the other half in the
 constructor's actual function. This is just to show that you can use either
-method; however, it is probably better to initialize simple variables in the 
-initializer list and then variables that are unable to do so in the function 
-portion. Actually, if you have a member variable of a class that requires 
-arguments to be passed into the contsructor, these types of variables must be 
-constructed in the initializer list. This is sort of a special case because you 
-can declare these types of variables without passing in the required arguments 
-(which you can't do normally) in the class definition, but then you must pass 
-the required arguments into the object in the initializer list. This is because 
-a class definition is like a template, so unless you instantiate an object of 
-the class, nothing happens - no memory is allocated and no code runs. It is 
-when you instantiate an object that code is executed, and the initializer list 
+method; however, it is probably better to initialize simple variables in the
+initializer list and then variables that are unable to do so in the function
+portion. Actually, if you have a member variable of a class that requires
+arguments to be passed into the contsructor, these types of variables must be
+constructed in the initializer list. This is sort of a special case because you
+can declare these types of variables without passing in the required arguments
+(which you can't do normally) in the class definition, but then you must pass
+the required arguments into the object in the initializer list. This is because
+a class definition is like a template, so unless you instantiate an object of
+the class, nothing happens - no memory is allocated and no code runs. It is
+when you instantiate an object that code is executed, and the initializer list
 is the place to construct things for a class because code is executed.
 
-**NOTE: initializer lists need to be in the same order that variables were 
-declared.** Well actually, member variables will be constructed in the 
+**NOTE: initializer lists need to be in the same order that variables were
+declared.** Well actually, member variables will be constructed in the
 order they were declared even if you change the order in the initializer list.
-This is really only an issue if you are constructing a member variable from 
+This is really only an issue if you are constructing a member variable from
 other member variables. The order matters because the dependent member
-variables need to be set first, otherwise things won't construct as you expect. 
+variables need to be set first, otherwise things won't construct as you expect.
 
-A constructor can also take arguments. In our example, every rectangle has a 
+A constructor can also take arguments. In our example, every rectangle has a
 width and a height, so it would make sense to construct a `Rectangle` by
 providing these values:
 
@@ -130,7 +130,7 @@ public:
 
 private:
     // can make default constructor private if you don't want it to be used
-    // in this case, you would just have to decide if it makes sense to allow 
+    // in this case, you would just have to decide if it makes sense to allow
     // a Rectangle to be created that has no size
     // Rectangle();
 
@@ -158,14 +158,14 @@ int main(int argc, char** argv)
 }
 ```
 
-Now the constructor requires the width and height to be supplied when you 
-create an object. Also, I created a new private function to update area and 
-perimeter so that I didn't have code duplication - it is always good to reduce 
-code duplication! 
+Now the constructor requires the width and height to be supplied when you
+create an object. Also, I created a new private function to update area and
+perimeter so that I didn't have code duplication - it is always good to reduce
+code duplication!
 
-A few other things should be noted about constructors. You should initialize 
-all member variables to a default value that makes sense, which avoids 
-unexpected behavior. Multiple constructors can be defined as long as they take 
+A few other things should be noted about constructors. You should initialize
+all member variables to a default value that makes sense, which avoids
+unexpected behavior. Multiple constructors can be defined as long as they take
 different arguments, just like regular functions.
 
 <table style="width: 100%;">
@@ -177,8 +177,7 @@ different arguments, just like regular functions.
    <a href=Home>Home</a>
   </td>
   <td align="right">
-   <a href=Destructors>Next: Destructors</a> 
+   <a href=Destructors>Next: Destructors</a>
   </td>
 </tr>
 </table>
-
