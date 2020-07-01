@@ -208,17 +208,18 @@ specify you are defining a member function of a particular class with
 `MyVector<T>::` before all of the function definitions. Having all of the
 function definitions in the header file means that all of the definitions are
 copied with the pre-declarations into whichever source file uses `#include
-"my_vector.hpp`, then when that source file is compiled the functions now are
+"my_vector.hpp"`, then when that source file is compiled the functions now are
 actually compiled and the linker can properly link the definitions to the
 pre-declarations. This method is basically the same as moving what would have
-been in a source file into the source file with a simple copy and paste.
+been in the class's source file into the header file with a simple copy and
+paste.
 
 #### Method 2
 This method seems a little strange, but I also kind of like it because the code
 is still split between 2 separate files. We know that `#include` really just
 copies the included file right where the `#include` pre-processor directive is
 located. So we can replace all of the function definiations after the ending `;`
-of the class definition with `#include "my_vector.tpp` and then copy all of the
+of the class definition with `#include "my_vector.tpp"` and then copy all of the
 source-like code into that file. The extension really doesn't matter, but I
 think tpp looks nice to denote a templated source file (and I have seen others
 online who also use tpp, but it isn't the only extension I have seen for this
@@ -360,8 +361,8 @@ public:
     B_.setZero();
     C_.setZero();
 
-    // A_.block<3,3>(0,0).setOnes(); // doesn't work
-    // B_.block<3,3>(0,0).setOnes(); // doesn't work
+    // A_.block<3,3>(0,0).setOnes(); // doesn't build
+    // B_.block<3,3>(0,0).setOnes(); // doesn't build
     C_.block<3,3>(0,0).setOnes();
 
     A_.block(0,0,3,3).setOnes();
