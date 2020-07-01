@@ -104,11 +104,11 @@ template.
 With a template class, the template parameters are available and can be used
 anywhere in the class. Basically, you just have to figure out what makes sense
 for your use case. In `MyVector`, we called the `typename` that gets passed in
-`T`, then in `main` we specified the `typename` to be `double`. So you can now
-interpret all of the `T`'s used in this specialization of `MyVector` class as
-doubles. This means that the `push_back` function takes in `double value`, and
-if we had created `MyVector<int>` then the `push_back` function would take in
-`int value` as the argument.
+`T`, then in `main` we specified the `typename` to be `int` with the line
+`MyVector<int> vec{5};`. So you can now interpret each `T` used in this
+specialization of `MyVector` class as `int`. This means that the `push_back`
+function takes in `int value`, and if we had created `MyVector<double>` then the
+`push_back` function would take in `double value` as the argument.
 
 Note: keywords `typename` and `class` pretty much work the same for template
 parameters.
@@ -261,16 +261,18 @@ private:
   <td>
 
 ```cpp
+//**********************
 // For IDE purposes only
 // It is always defined
 #ifndef MY_VECTOR_HPP
 #include "my_vector.hpp"
 #endif
+//**********************
 
 template <typename T>
 MyVector<T>::MyVector(const int cap) :
-  data_{new T[capacity]},
-  capacity_{capacity},
+  data_{new T[cap]},
+  capacity_{cap},
   size_{0}
 {
 }
@@ -318,12 +320,17 @@ T MyVector<T>::operator[](int i)
 </tr>
 </table>
 
-Since the source code is being included into the header file you shouldn't
-include the header file in the source file (I found that my IDE then didn't know
-the tpp file was related to the header file so my hack was to include the header
-file inside of a pre-processor if statement that only the IDE would see as
-true). Also, you shouldn't include the tpp file anywhere in source code, just
-continue to only include header files like normal.
+Since the tpp file is being included in the header file, you shouldn't include
+the header file in the tpp file. I found that my IDE then didn't know the tpp
+file was related to the header file for auto-completion with function and
+variable names, so my hack was to include the header file inside of a
+pre-processor if statement in the tpp file that only the IDE would see as true.
+This is because the tpp file will be copied into the hpp file with the
+`#include` statement and the header file always defines the header guard. Some
+IDEs might also require you to specify that tpp files should syntax highlight as
+cpp files (VS Code required this). Also, you shouldn't include the tpp file
+anywhere in source code (like where your `int main()` is located), just continue
+to only include header files like normal.
 
 ## Obscure Use of Template Keyword
 The keyword `template` was used before to create a template, but it can also be

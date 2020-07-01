@@ -133,3 +133,44 @@ You can still choose to explicity declare template parameters if you don't want
 the compiler to just use the types passed into the function. This would have the
 effect of casting the input types into the types specified by the template
 parameters.
+
+## Obscure Use of Template Keyword
+There is another way the `template` keyword is used that is more obscure. For
+any template variable inside of a template class/function, template members of
+that variable must be specified as templates or the code won't build. This took
+me a while to find, but [Eigen's Documentation][1] had burried some information
+on this topic. It is hard to explain without visualizing the issue, so here is
+an example:
+
+```cpp
+template <typename Derived>
+void zeroLowerTriangle(Eigen::MatrixBase<Derived>& mat)
+{
+    // mat.triangularView<Eigen::Lower>().setZero(); // doesn't build
+    mat.template triangularView<Eigen::Lower>().setZero();
+}
+```
+
+This example has a function that sets the lower triangular portion of a matrix
+to zeros. Notice how the `template` keyword is used, since `mat` is a template
+object and the funtion isn't really compiled until a specialization is declared,
+the compiler doesn't actually know what `mat` is. That means it also doesn't
+that `triangularView` is a template member function of `mat`. Without explicitly
+specifying that `triangularView` is a template function, the compiler will treat
+the opening `<` where you specify the template parameters as a less-than sign
+(i.e. `mat.triangularView < Eigen::Lower`). This makes no sense at all because
+it is not the less-than operator. For the compiler to comprehend that you are
+using `<>` to specify template parameters, you must explicitly use the
+`template` keyword as shown in the example. I know the syntax is weird,
+especially with a space between `template` and `triangularView`, but that is how
+it is done. Also, you can use non-template members of `mat` without any issue.
+So `template` is not specifying that `mat` is a template (even though it is, the
+compiler just already knows it is) but rather that `triangularView` is a
+template function. So you can think of it as `template triangularView` rather
+than `mat.template`.
+
+**Note: You can recognize this build error if you see an error message saying
+something about an undefined operator `<`.**
+
+
+[1]: https://eigen.tuxfamily.org/dox/TopicTemplateKeyword.html
