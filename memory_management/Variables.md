@@ -14,7 +14,7 @@ computer would be very difficult. I will try to give a basic example, just note
 that I am trying to provide a conceptual idea rather than make this example
 perfectly accurate:
 
-![memory addresses](images/memory_addresses.png)
+![memory addresses](memory_management/images/memory_addresses.png)
 
 This image contains 8 green blocks that represent 1 byte of data each. Below
 each of the green blocks is a hexadecimal number representing the address of
