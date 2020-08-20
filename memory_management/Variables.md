@@ -34,7 +34,7 @@ size of the variable and not just the starting location in memory in order to
 use the information correctly. For simplicity, I will depict a variable like
 this:
 
-![variable](images/variable.png)
+![variable](memory_management/images/variable.png)
 
 Now let's look at a simple piece of code and see what would happen in memory as
 well as how to access the different pieces of a variable in code:
@@ -72,7 +72,7 @@ address: 0xA075
 type:    i
 size:    4
 ```
-![int example](images/int_example.png)
+![int example](memory_management/images/int_example.png)
 
 </details>
 
