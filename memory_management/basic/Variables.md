@@ -72,9 +72,9 @@ address: 0xA075
 type:    i
 size:    4
 ```
-![int example](memory_management/images/int_example.png)
-
 </details>
+
+![int example](memory_management/images/int_example.png)
 
 Notice that you can get the address of a variable with the `&` operator. You do
 not have control over which address is assigned to a variable. For the example

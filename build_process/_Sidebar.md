@@ -95,6 +95,31 @@
   </ul>
 </details>
 
+<!-- MEMORY MANAGEMENT -->
+<details>
+  <summary>
+    <a href=Memory-Management>Memory Management</a>
+  </summary>
+  <dd>
+  <details>
+    <summary>Basic</summary>
+    <ul>
+      <li><a href=Variables>Parts of a Variable</a>
+      <li><a href=Pointers>Pointers</a>
+      <li><a href=References>References</a>
+      <li><a href=Memory-Layout>Program Memory Layout</a>
+    </ul>
+  </details>
+  <details>
+    <summary>Advanced</summary>
+    <ul>
+      <li><a href=Dynamic-Memory>Dynamic Memory</a>
+      <li><a href=Smart-Pointers>Smart Pointers</a>
+      <li><a href=Move-Semantics>Move Semantics</a>
+    </ul>
+  </details>
+</details>
+
 <!-- TEMPLATES -->
 <details>
   <summary>
