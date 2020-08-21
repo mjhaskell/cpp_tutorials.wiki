@@ -110,7 +110,7 @@
       <li><a href=Memory-Layout>Program Memory Layout</a>
     </ul>
   </details>
-  <details>
+  <details open>
     <summary>Advanced</summary>
     <ul>
       <li><a href=Dynamic-Memory>Dynamic Memory</a>
