@@ -95,7 +95,7 @@ pointed to by a `nullptr` since they don't point to anything.
 For further clarification, let's look at a visualization of just the first 2 lines
 of code from above. We created a `double` and a `double*`:
 
-![Pointer Example Image](../images/simple_pointer_ex.png)
+![Pointer Example Image](memory_management/images/simple_pointer_ex.png)
 
 I tried to color coordinate pieces that go together. The 1st line of code
 creates the box on the right, and that box should look familiar; `d_value` is a
