@@ -15,25 +15,22 @@
 </details>
 
 <!-- CMAKE -->
-<details open>
+<details>
   <summary>
     <a href=CMake>CMake</a>
   </summary>
   <dd>
-  <details>
-    <summary>Basic</summary>
-    <ul>
-      <li><a href=Using-CMake>Using CMake</a>
-      <li><a href=Minimal-CMakeLists>Minimal CMakeLists.txt</a>
-    </ul>
-  </details>
-  <details>
-    <summary>Advanced</summary>
-    <ul>
-      <li><a href=Arguments>TODO</a>
-      <li><a href=Functions>TODO</a>
-    </ul>
-  </details>
+  <ul>
+    <li><a href=Using-CMake>Using CMake</a>
+    <li><a href=Minimal-CMakeLists>Minimal CMakeLists.txt</a>
+    <li><a href=Including-Dependencies>Including Dependencies</a>
+    <li><a href=Making-Libraries>Making Libraries</a>
+    <li><a href=CMake-Variables>Variables</a>
+    <li><a href=CMake-Functions>Functions</a>
+    <li><a href=Debugging-CMake>Debugging</a>
+    <li><a href=CMake-Logic>Logic</a>
+    <li><a href=CMake-Tests>Tests</a>
+  </ul>
 </details>
 
 <!-- CLASSES -->
