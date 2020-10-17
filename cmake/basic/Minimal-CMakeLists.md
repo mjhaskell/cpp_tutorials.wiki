@@ -3,37 +3,63 @@ be used to build your project. My first exposure to a `CMakeLists.txt` was a
 file automatically generated with a ROS package, and that file was really long
 and mostly full of unnecessary comments. If you are like me, that file was
 intimidating to try to read and confusing to understand. Complexity can be
-added, but a simple `CMakeLists.txt` file will work for many cases and is
-actually rather simple.
+added, but a basic `CMakeLists.txt` file will work for many cases and is
+actually rather simple to understand.
 
-## CMakeLists.txt Breakdown
-This [repo](https://github.com/mjhaskell/cpp_tutorials/tree/master/cmake)
-contains an example `CMakeLists.txt` that can be used as a starting place for
-many projects. Let's walk through the file to understand what is happening.
+## Minimal CMakeLists.txt Breakdown
+This [repo][min_cmake] contains an example `CMakeLists.txt` that can be used as
+a starting place for many projects. Let's walk through the file to understand
+what is happening:
+
+```cmake
+cmake_minimum_required(VERSION 3.0.2)
+project(minimum_cmake)
+
+add_executable(${PROJECT_NAME}
+    src/main.cpp
+    include/hello.hpp
+    )
+target_include_directories(${PROJECT_NAME} PRIVATE include)
+```
 
 ### Configure Project
 ```cmake
-cmake_minimum_required(VERSION 2.8.3)
+cmake_minimum_required(VERSION 3.0.2)
 project(my_project)
 ```
 
-These 2 lines are always included at the top of a CMakeLists.txt. The first line
-specifies the minimum required version of CMake. Honestly, I don't think much
-thought needs to go into this line. I pretty much always use the same version
-number here and I can't remember a time that it didn't work. Version 2.8.3 is
-used with ROS packages (at least at the time I am writing this), so I would
-recommend either using version 2.8.3 (or whatever version ROS uses if they
-update the version) or else finding a project that is doing something similar to
-what you want to do and copy the version from that project. The version of CMake
-on your machine is likely much higher than 2.8.3, so their shouldn't be any
-issues using it.
+These 2 lines are generally included at the top of a top-level CMakeLists.txt in
+a project. The first line specifies the minimum required version of CMake. You
+can try to look at this [cmake history] to get an idea for what version to use;
+I often use the current version of CMake that ROS uses (which is 3.0.2 at the
+time I am writing this). Most likely your computer has a much newer version of
+CMake installed, so a potential problem is that you could use modern CMake
+functions with an older minimum version that is actually incompatible. I think
+the minumum version in a CMakeLists.txt file is mainly for backwards
+compatibility with older code, which probably as much of an issue doing research
+at a university.
 
 The second line above specifies the name of your project. You can call it
 whatever you want. I believe uppercase, lowercase, and underscores are
 available. If you ever receive a warning message saying you didn't follow naming
-conventions, then just modify the name how it wanted.
+conventions, then just modify the name how it wanted. A project name should be
+given to top-level CMakeLists.txt files. The `project()` function can also
+specify things like version and language like this:
 
-### Add Desired Libraries
+```cmake
+project(my_project
+    VERSION 0.1.0
+    LANGUAGES CXX
+    DESCRIPTION "Short discription of project"
+    )
+```
+
+Production code will likely need to have a version, but research code probably
+doesn't. Also, the language can be inferred from the file extensions in your
+target, making it unnecessary, but sometimes you might want/need to specify the
+language in the `project()` function.
+
+<!-- ### Add Desired Libraries
 ```cmake
 find_package(Eigen3 REQUIRED)
 #add_subdirectory(lib/<lib_dir_name>)
@@ -51,57 +77,113 @@ find_package(catkin REQUIRED COMPONENTS roscpp std_msgs)
 ```
 
 The `add_subdirectory()` function looks for local libraries inside of your
-project. Typically, people will create a `lib` folder in their project and
-clone/create any libraries they want to use locally into that folder. Our
-example doesn't use any local libraries, so this line is commented out. If
-you're interested, this command looks for a `CMakeLists.txt` inside the location
-you specify and runs that CMake configuration, adding it to your project.
-
-### Include Directories
-```cmake
-include_directories(include ${EIGEN_INCLUDE_DIRS})
-```
-
-The `include_directories()` function specifies where your project will look for
-`#include` statements contained in your code files. Typically, people create an
-`include` directory in their project where header files are stored. It is also
-common to have another directory layer, such as `include/<project_name>`. In
-this case the `include_dirs()` function we defined only looks inside of include,
-so your code would have to use `#include "<project_name>/<file_name>.h"` rather
-than just using `#include "<file_name>.h"`.
-
-You can include multiple locations in the `include_directories()` function. Our
-example is also inluding `${EIGEN_INCLUDE_DIRS}`. When you call
-`find_package()`, that defines a few variables for the package you are
-including. One of these variables is `<package_name>_INCLUDE_DIRS` and to access
-the value of a variable in CMake you need to use `${<variable>}`. Hopefully it
-is easy to see how you could modify the `include_directories()` function to fit
-the needs of your own project.
-
-**NOTE: If your build fails because it cannot find an existing header
-file, this is the first place you should look to debug.**
+project. It is common to create a `lib` folder in the project and clone/create
+any libraries they want to use locally into that folder. Our example doesn't use
+any local libraries, so this line is commented out. If you're interested, this
+command looks for a `CMakeLists.txt` inside the location you specify and runs
+that CMake configuration, adding it to your project. -->
 
 ### Declare Executable
 ```cmake
-add_executable(${PROJECT_NAME} main.cpp)
-#target_link_libraries(${PROJECT_NAME} ${EIGEN3_LIBRARIES})
+add_executable(${PROJECT_NAME}
+    src/main.cpp
+    include/hello.hpp
+    )
 ```
+<!-- #target_link_libraries(${PROJECT_NAME} ${EIGEN3_LIBRARIES}) -->
 
 The `add_executable()` function will create an executable file with the name of
 the first argument passed into the function. In this case, the `PROJECT_NAME`
-CMake variable was used; therefore, the executable will be called `learn_cpp`.
-All of the code files included in the project should be listed in this function.
-You can use multiple lines to keep things more readable. Here is an example:
+CMake variable was used; therefore, the executable will be called
+`minimum_cmake`. All of the code files included in the project should be listed
+in this function. Each filename needs to be separated with whitespace and using
+a new line for each file helps keep things more readable. Technically, header
+files don't need to be listed, but then `make` might not know to recompile if a
+header file changes. I recommend listing out every file just to be explicit.
 
+Something to be aware of is that executables, as well as libraries, are called
+targets. So our call above will create a target called `minimum_cmake` (because
+that is what `${PROJECT_NAME}` evaluates to). CMake is built around the idea of
+targets (the main purpose of a build system is to create targets) so there
+are many functions that allow you to set or change properties of a target.
+
+### Add to Include Path
+What I mean by include path is where your computer will look for files when you
+use a `#include` statement in the code. Many header files are shipped with C++
+where you can use them without having to do anything, such as `<iostream>` and
+`<vector>`, but the computer needs to be told where to look for all other header
+files and this is done with CMake. In this simple project, there is a header
+file located in the `include` directory, so we need to tell CMake about it so
+that we can use `#include "hello.hpp"` in `src/main.cpp`. I am going to show you
+the method I was originally taught, but I don't think it is the "best practice"
+way to do it. You would use this function *before* adding the executable:
+
+<!-- ```cmake
+include_directories(include ${EIGEN_INCLUDE_DIRS})
+``` -->
 ```cmake
-add_executable(my_exe
-    main.cpp
-    src/my_class.cpp
-    include/my_class.h
-    )
+include_directories(include)
 ```
 
-If your project is using a library with compiled code, then you will have to
+Typically, people create an `include` directory in their project where header
+files are stored. It is also common to have another directory layer, such as
+`include/<project_name>`. In this case, the `include_directories(include)`
+function we used only looks inside of `include`, so if our file was located in `include/minimum_cmake/hello.hpp` then the code would have to use
+
+```cpp
+#include "minimum_cmake/hello.hpp"
+```
+
+rather than just using `#include "hello.hpp"`.
+
+You can include multiple directories with the `include_directories()` function
+by just listing out each directory you want on the include path separated with
+whitespace (either a space or a new line). The main reason you would need to add
+more than just `include` to the include path is if your target uses a library,
+but we will cover inluding dependencies in a later presentation. For now, we
+will just stick with the `include` directory since it is all we need.
+
+Now let's look at the function in our example `CMakeLists.txt` file:
+
+```cmake
+target_include_directories(${PROJECT_NAME} PRIVATE include)
+```
+
+<!-- If you are using an external library (or even a library built in your
+project) you will need to add their included directories to the path of your
+target as well. When you call `find_package()`, that defines a few variables for
+the package you are including. One of these variables is
+`<package_name>_INCLUDE_DIRS` and to access the value of a variable in CMake you
+need to use `${<variable>}`. You might be able to see how you could modify the
+`include_directories()` function to fit the needs of your own project, but
+including dependencies will be covered in a later presentation. -->
+
+
+<!-- - `add_dependencies()` - specify other targets as dependencies so CMake knows to
+  compile them first
+- `target_link_libraries()` - tells linker where to find function declarations -->
+
+The target must already exist for this command, so it must go *after* creating
+the executable target. The function is basically the same as
+`include_directories()` except it limits the scope to a single target, making it
+safer (just like how you should avoid global variables in code). Also, you must
+specify PUBLIC, PRIVATE, or INTERFACE with this function. You can check the
+CMake documentation for more information on this, but for now I will generally
+recommend using PRIVATE for executables and PUBLIC for libraries. This is
+because libraries are intended to be used by other targets but executables are
+kind of their own thing.
+
+**NOTE: If your build fails because it cannot find an existing header
+file, the first place you want to look is your include path in CMake.**
+
+## Wrap it up
+Now that we understand the basic `CMakeLists.txt` in this
+[directory][min_cmake], we can follow the instructions on
+[using CMake](Using-CMake) to build our executable. After running `make`, you
+should see a new executable in the `build` directory called `minimum_cmake`. If
+you run it then you will see "Hello, world!" printed out to the console.
+
+<!-- If your project is using a library with compiled code, then you will have to
 link those libraries to executable you are creating (also called a `TARGET`).
 That is what `target_link_libraries()` does. In our case, Eigen is a header only
 library and doen't contain any compiled code, so we did not need to link
@@ -110,7 +192,11 @@ creates another variable of the form `<package_name>_LIBRARIES>` which we would
 have to include. The example above used `${EIGEN3_LIBRARIES}`, but the line is
 commented out because it isn't needed. If you uncommented the line, everything
 would still work, but nothing would change. This is because the variable
-`EIGEN3_LIBRARIES` is just empty, so nothing actually is linked.
+`EIGEN3_LIBRARIES` is just empty, so nothing actually is linked. -->
 
-**NOTE: if you run into build errors that mention linking errors,
-you might want to check your `target_link_libraries()` function.**
+<!-- **NOTE: if you run into build errors that mention linking errors,
+you might want to check your `target_link_libraries()` function.** -->
+
+<!-- Links -->
+[min_cmake]: https://github.com/mjhaskell/cpp_tutorials/tree/master/cmake/minimum_cmake
+[cmake history]: https://cliutils.gitlab.io/modern-cmake/chapters/intro/newcmake.html
