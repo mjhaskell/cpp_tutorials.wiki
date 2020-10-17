@@ -15,7 +15,7 @@
 </details>
 
 <!-- CMAKE -->
-<details>
+<details open>
   <summary>
     <a href=CMake>CMake</a>
   </summary>
