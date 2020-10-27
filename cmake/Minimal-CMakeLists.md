@@ -15,10 +15,7 @@ what is happening:
 cmake_minimum_required(VERSION 3.0.2)
 project(minimum_cmake)
 
-add_executable(${PROJECT_NAME}
-    src/main.cpp
-    include/hello.hpp
-    )
+add_executable(${PROJECT_NAME} src/main.cpp)
 target_include_directories(${PROJECT_NAME} PRIVATE include)
 ```
 
@@ -85,21 +82,21 @@ that CMake configuration, adding it to your project. -->
 
 ### Declare Executable
 ```cmake
-add_executable(${PROJECT_NAME}
-    src/main.cpp
-    include/hello.hpp
-    )
+add_executable(${PROJECT_NAME} src/main.cpp)
 ```
 <!-- #target_link_libraries(${PROJECT_NAME} ${EIGEN3_LIBRARIES}) -->
 
 The `add_executable()` function will create an executable file with the name of
 the first argument passed into the function. In this case, the `PROJECT_NAME`
 CMake variable was used; therefore, the executable will be called
-`minimum_cmake`. All of the code files included in the project should be listed
-in this function. Each filename needs to be separated with whitespace and using
-a new line for each file helps keep things more readable. Technically, header
-files don't need to be listed, but then `make` might not know to recompile if a
-header file changes. I recommend listing out every file just to be explicit.
+`minimum_cmake`. All of the source code files included in the project should be
+listed in this function. Each filename needs to be separated with whitespace and
+using a new line for each file helps keep things more readable. I have seen
+header files listed in here before, but they are technically not needed
+(remember that `#include` copies header files into source files, so by listing
+the source files here you basically are listing the header files). Maybe some
+IDEs require it though. If you ever find the need, you can list header files
+here without causing any harm.
 
 Something to be aware of is that executables, as well as libraries, are called
 targets. So our call above will create a target called `minimum_cmake` (because
