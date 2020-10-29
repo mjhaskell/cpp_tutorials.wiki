@@ -186,4 +186,151 @@ and out of sight. There are multiple ways to go about this and the process is
 somewhat unique to each online dependency, making this method a bit more
 complicated. This is probably the "best practice" method for dependencies that
 are not being developed along with the project even though it can be a little
-more complicated.
+more complicated. The 2 main utilities are `ExternalProject` and `FetchContent`.
+For more information on these 2 utilities, see [here][extproj_v_fetch]. You can
+also look at CMake's documentation.
+
+#### ExternalProject
+`ExternalProject` is a CMake module used to populate content from the online
+dependency at *build* time. This means that only configuration happens when you
+run `cmake <location>` and the content is cloned and compiled when you run
+`make`. Typically, you wouldn't add all of the necessary steps inside of your
+project's `CMakeLists.txt` but rather store them in a separate file and placed
+in a folder called "cmake". I have usually seen the files named as
+`cmake/External_<package>.cmake`. To include this file for Eigen in your project
+you just use this line:
+
+```cmake
+include(cmake/External_Eigen3.cmake)
+```
+
+The file `External_Eigen3.cmake` would look like this:
+
+```cmake
+cmake_minimum_required(VERSION 3.0.2)
+
+include(ExternalProject)
+
+ExternalProject_Add(eigen_ext
+  GIT_REPOSITORY  https://gitlab.com/libeigen/eigen.git
+  GIT_TAG         3.3.7
+  UPDATE_COMMAND  ""
+  BUILD_COMMAND   ""
+  INSTALL_COMMAND ""
+  LOG_DOWNLOAD ON
+  LOG_CONFIGURE ON
+  )
+
+ExternalProject_Get_Property(eigen_ext source_dir)
+ExternalProject_Get_Property(eigen_ext binary_dir)
+set(EIGEN3_INCLUDE_DIRS ${source_dir})
+set(EIGEN_INCLUDE_DIR ${source_dir})
+set(EIGEN_INCLUDE_DIRS ${source_dir})
+set(EIGEN_INCLUDE_DIR_HINTS ${source_dir})
+```
+
+First, notice that you need to do `include(ExternalProject)` in order to use
+functions from that module. Then we create a new target called `eigen_ext` using
+the `ExternalProject_Add()` function. This function needs to be configured on a
+case-by-case basis, which is one of the difficulties of using `ExternalProject`.
+This function is where you provide instructions for where the git repository
+exists online, which branch/tag you want to use, and then steps for how to
+build, install and other things. After creating the target, you kind of need to
+replicate that project's CMake configuration by adding the libraries/executables
+the dependency as IMPORTED targets, and you also need to create all of the CMake
+variables that your project needs from the dependency. These steps can be tricky
+to figure out, but you have to do all of this because CMake will be completely
+unaware of these settings when you run `cmake <location>` because the files will
+not be downloaded to your machine until you run `make`. This can be a bit
+inconvenient to replicate the `CMakeLists.txt` of the dependency, but on the
+other hand, I find it really nice that all of the building and action steps
+don't happen until I run `make`...meaning that I know the `cmake <location>`
+command will be really quick.
+
+**NOTE:** you will need to use `add_dependencies(<your_target> eigen_ext)` if
+your dependency has source code that needs to be compiled before your target.
+
+It is possible to use `ExternalProject` in a way that will clone and compile the
+dependency when you run `cmake <location>`, but this basically involves having
+your `CMakeLists.txt` run terminal commands to do so. This allows all of the
+CMake setup of the dependency to happen during the `cmake` command, so all of
+the project's variables and targets will already be declared. If you want to
+learn more about this, see how [Google does it][extproj_google]. I think CMake
+noticed people doing things like this to make the dependency availble during the
+`cmake` command, so they created a module to do it called `FetchContent` (which
+only started at CMake version 3.11 and some of its functions only became
+available with version 3.14+). Note that my Ubuntu 18.04 computer is only on
+CMake version 3.10.2, but my Ubuntu 20.04 computer is on version 3.16.3.
+Basically, just remember it is a modern CMake feature.
+
+#### FetchContent
+The main difference here is that the content of the dependency is configured,
+downloaded, and compiled during the `cmake` step. So by the time you run `make`,
+the dependency is already built. This can make the CMake process a little
+easier, but it still feels strange to me to have build and action steps occur
+from running `cmake`. The `cmake` step could end up taking a while depending on
+how big the dependency is. The number of lines it takes to configure a
+dependency using `FetchContent` is probably less that when using
+`ExternalProject`, but I would still probably recommend putting it into a new
+file called something like `cmake/Fetch_<package>.cmake` and then just do
+`include(cmake/Fetch_<package>.cmake)` in your project's `CMakeLists.txt`. For
+Eigen, the contents of `cmake/Fetch_Eigen3.cmake` would look like this:
+
+```cmake
+cmake_minimum_required(VERSION 3.14)
+
+include(FetchContent)
+
+FetchContent_Declare(eigen_ext
+  GIT_REPOSITORY https://gitlab.com/libeigen/eigen.git
+  GIT_TAG 3.3.7
+)
+FetchContent_MakeAvailable(eigen_ext)
+set(EIGEN3_INCLUDE_DIRS ${eigen_ext_SOURCE_DIR})
+```
+
+The minimum version is accurate for using `FetchContent`, and we have to
+`include(FetchContent)` in order to use the module. Then we create a target
+called `eigen_ext` using `FetchContent_Declare()`.
+`FetchContent_MakeAvailable()` is the function that actually clones the repo and
+builds it...and it requires version 3.14+ (although you can find ways to get
+around this online if you need to), and this makes properties of the dependency
+available to your project. I believe you should be able to use targets declared
+in the dependency without any further work, but I haven't fully tested it. In
+this case, I found that Eigen's variables were not made available and since
+Eigen is a header-only library there isn't a target we can link to. We need to
+include Eigen's directories, so I found that I needed to manually set
+`EIGEN3_INCLUDE_DIRS` to be the source directory of the external target (which
+is where the repository is cloned).
+
+Pros:
+  - CMake manages the dependency rather than git
+  - The dependency does not show up in the project's file structure suggesting
+  that it is being developed as well
+  - Dependency is contained entirely in the project at a specific version so
+  everyone using the project is working with the same code
+  - Each project can include the subdirectory at a specific version
+
+Cons:
+  - The most difficult option to figure out how to use
+  - Not helpful when you are actively developing the dependency
+
+#### Understanding when to use
+Use `ExternalProject` or `FetchContent` whenever you have a dependency that you
+are not going to develop (and don't want visible in your file structure) but
+that you want to be built as part of the project, rather than installed to the
+system. This is how you can create a fully "Hermetic" build, where all
+dependencies are built with the project and everyone using the project is
+guaranteed to be using the exact same code. For research code, it is probably
+fine to install common packages to your system (things like Eigen, OpenCV, and
+ROS - ROS actually installs both of the other 2) because others in the lab using
+the code are likely to have the same packages installed. There is always the
+risk that someone is using an older version of Ubuntu where versions don't match
+up, but it probably isn't that big of a deal. For dependencies like OSQP, where
+it is not likely that everyone has it installed, the best practice would
+probably be to use `ExternalProject`.
+
+
+<!-- links -->
+[extproj_v_fetch]: https://www.scivision.dev/cmake-fetchcontent-vs-external-project/
+[extproj_google]: https://github.com/google/googletest/blob/master/googletest/README.md
