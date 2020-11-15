@@ -33,8 +33,8 @@ time I am writing this). Most likely your computer has a much newer version of
 CMake installed, so a potential problem is that you could use modern CMake
 functions with an older minimum version that is actually incompatible. I think
 the minumum version in a CMakeLists.txt file is mainly for backwards
-compatibility with older code, which probably as much of an issue doing research
-at a university.
+compatibility with older code, which might not be much of an issue when doing
+research at a university.
 
 The second line above specifies the name of your project. You can call it
 whatever you want. I believe uppercase, lowercase, and underscores are

@@ -152,7 +152,7 @@ above will include it into the parent project.
 It is possible that the subdirectory defined the `${<package>_INCLUDE_DIRS}` and
 `${<package>_LIBRARIES}` variables to make it easy for you to use, but you might
 need to dig through its `CMakeLists.txt` to find the information for the 3
-common function mentioned at the top of this file.
+common functions mentioned at the top of this file.
 
 Pros:
   - Very easy to use
@@ -305,8 +305,8 @@ is where the repository is cloned).
 
 Pros:
   - CMake manages the dependency rather than git
-  - The dependency does not show up in the project's file structure suggesting
-  that it is being developed as well
+  - The dependency does not show up in the project's file structure, thus it
+  does not suggest that it is being developed as well
   - Dependency is contained entirely in the project at a specific version so
   everyone using the project is working with the same code
   - Each project can include the subdirectory at a specific version
