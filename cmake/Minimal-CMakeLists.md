@@ -13,7 +13,7 @@ what is happening:
 
 ```cmake
 cmake_minimum_required(VERSION 3.0.2)
-project(minimum_cmake)
+project(minimal_cmake)
 
 add_executable(${PROJECT_NAME} src/main.cpp)
 target_include_directories(${PROJECT_NAME} PRIVATE include)
@@ -25,22 +25,33 @@ cmake_minimum_required(VERSION 3.0.2)
 project(my_project)
 ```
 
-These 2 lines are generally included at the top of a top-level CMakeLists.txt in
-a project. The first line specifies the minimum required version of CMake. You
-can try to look at this [cmake history] to get an idea for what version to use;
-I often use the current version of CMake that ROS uses (which is 3.0.2 at the
-time I am writing this). Most likely your computer has a much newer version of
-CMake installed, so a potential problem is that you could use modern CMake
-functions with an older minimum version that is actually incompatible. I think
-the minumum version in a CMakeLists.txt file is mainly for backwards
-compatibility with older code, which probably as much of an issue doing research
-at a university.
+These 2 lines are generally included at the top of a top-level `CMakeLists.txt`
+in a project. The first line specifies the minimum required version of CMake.
+CMake is an actively maintained project where updated versions come out from
+time to time that often have new functions. You should set the minimum version
+so that any functions you use are available in that version, meaning that anyone
+who has that version of CMake or newer can build your code. It can be difficult
+to support backwards compatibility, so the simplest method for choosing the
+minimum version to list on your project is to use the version you have
+installed. You can check which version of CMake you have installed by running
+`cmake --version` in a terminal.
+
+If you want to be thorough and support some backwards compatibility, you can try
+to look at this [CMake history] to get an idea for what version to use.  I often
+try use the current version of CMake that ROS uses (which is 3.0.2 at the time I
+am writing this) because official ROS packages must support that version. Most
+likely your computer has a much newer version of CMake installed, so don't just
+list this version if you aren't sure. In a research setting at a university,
+most people will have modern CMake versions since they will most likely use the
+most recent version of Ubuntu. If you are required to use older versions of
+Ubuntu and CMake, then you'll want to make sure you only use functions supported
+in the minimum version for your project.
 
 The second line above specifies the name of your project. You can call it
 whatever you want. I believe uppercase, lowercase, and underscores are
 available. If you ever receive a warning message saying you didn't follow naming
 conventions, then just modify the name how it wanted. A project name should be
-given to top-level CMakeLists.txt files. The `project()` function can also
+given to top-level `CMakeLists.txt` files. The `project()` function can also
 specify things like version and language like this:
 
 ```cmake
@@ -89,7 +100,7 @@ add_executable(${PROJECT_NAME} src/main.cpp)
 The `add_executable()` function will create an executable file with the name of
 the first argument passed into the function. In this case, the `PROJECT_NAME`
 CMake variable was used; therefore, the executable will be called
-`minimum_cmake`. All of the source code files included in the project should be
+`minimal_cmake`. All of the source code files included in the project should be
 listed in this function. Each filename needs to be separated with whitespace and
 using a new line for each file helps keep things more readable. I have seen
 header files listed in here before, but they are technically not needed
@@ -99,21 +110,22 @@ IDEs require it though. If you ever find the need, you can list header files
 here without causing any harm.
 
 Something to be aware of is that executables, as well as libraries, are called
-targets. So our call above will create a target called `minimum_cmake` (because
+targets. So our call above will create a target called `minimal_cmake` (because
 that is what `${PROJECT_NAME}` evaluates to). CMake is built around the idea of
 targets (the main purpose of a build system is to create targets) so there
 are many functions that allow you to set or change properties of a target.
 
 ### Add to Include Path
 What I mean by include path is where your computer will look for files when you
-use a `#include` statement in the code. Many header files are shipped with C++
-where you can use them without having to do anything, such as `<iostream>` and
-`<vector>`, but the computer needs to be told where to look for all other header
-files and this is done with CMake. In this simple project, there is a header
-file located in the `include` directory, so we need to tell CMake about it so
-that we can use `#include "hello.hpp"` in `src/main.cpp`. I am going to show you
-the method I was originally taught, but I don't think it is the "best practice"
-way to do it. You would use this function *before* adding the executable:
+use a `#include` statement in the code. Many header files are shipped with your
+C++ compiler where you can use them without having to do anything, such as
+`<iostream>` and `<vector>`, but the computer needs to be told where to look for
+all other header files and this is done with CMake. In this simple project,
+there is a header file located in the `include` directory, so we need to tell
+CMake about it so that we can use `#include "hello.hpp"` in `src/main.cpp`. I am
+going to show you the method I was originally taught, but I don't think it is
+the "best practice" way to do it. You would use this function *before* adding
+the executable:
 
 <!-- ```cmake
 include_directories(include ${EIGEN_INCLUDE_DIRS})
@@ -122,13 +134,14 @@ include_directories(include ${EIGEN_INCLUDE_DIRS})
 include_directories(include)
 ```
 
-Typically, people create an `include` directory in their project where header
-files are stored. It is also common to have another directory layer, such as
+It is common to create an `include` directory in a project where header files
+are stored. It is also common to have another directory layer, such as
 `include/<project_name>`. In this case, the `include_directories(include)`
-function we used only looks inside of `include`, so if our file was located in `include/minimum_cmake/hello.hpp` then the code would have to use
+function we used only looks inside of `include`, so if our file was located in
+`include/minimal_cmake/hello.hpp` then the code would have to use
 
 ```cpp
-#include "minimum_cmake/hello.hpp"
+#include "minimal_cmake/hello.hpp"
 ```
 
 rather than just using `#include "hello.hpp"`.
@@ -177,7 +190,7 @@ file, the first place you want to look is your include path in CMake.**
 Now that we understand the basic `CMakeLists.txt` in this
 [directory][min_cmake], we can follow the instructions on
 [using CMake](Using-CMake) to build our executable. After running `make`, you
-should see a new executable in the `build` directory called `minimum_cmake`. If
+should see a new executable in the `build` directory called `minimal_cmake`. If
 you run it then you will see "Hello, world!" printed out to the console.
 
 <!-- If your project is using a library with compiled code, then you will have to
@@ -195,5 +208,5 @@ would still work, but nothing would change. This is because the variable
 you might want to check your `target_link_libraries()` function.** -->
 
 <!-- Links -->
-[min_cmake]: https://github.com/mjhaskell/cpp_tutorials/tree/master/cmake/minimum_cmake
-[cmake history]: https://cliutils.gitlab.io/modern-cmake/chapters/intro/newcmake.html
+[min_cmake]: https://github.com/mjhaskell/cpp_tutorials/tree/master/cmake/minimal_cmake
+[CMake history]: https://cliutils.gitlab.io/modern-cmake/chapters/intro/newcmake.html
