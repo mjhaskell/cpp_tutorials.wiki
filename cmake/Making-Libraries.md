@@ -50,21 +50,22 @@ the other arguments explicitly.
 #### Library Type
 The second argument is the type of library you are creating (`STATIC` | `SHARED`
 | `INTERFACE` | etc.). `STATIC` creates a static library while `SHARED` creates
-a dynamic library. There are pros and cons to both. Static libraries are
-actually compiled into the binary executables that use it and are not executable
-on their own. Every executable that links a static library receives its own copy
-of the library (well only functions and variables used by the executable will be
-linked to avoid extra bloat). This means that whatever version of the library
-that was used when the executable was compiled will be permanent. On the other
-hand, dynamic libraries are executable on their own and are loaded at run-time.
-This means that newer versions of the library can be compiled and linked to the
-executable as long as the interface remained the same; it also means that every
-executable that links a dynamic library re-uses the same code and separate
-threads can even use the library at the same time. A header-only library is an
-interface library that doesn't actually have compiled code; instead, you
-basically set properties for the target that make it easier for the end user.
-For other types of libraries, check out CMake's documentation. You might also
-consider searching for more information on static vs dynamic libraries.
+a dynamic library. There are pros and cons to both. Static libraries (.lib or .a
+files) are actually compiled into the binary executables that use it and are not
+executable on their own. Every executable that links a static library receives
+its own copy of the library (well only functions and variables used by the
+executable will be linked to avoid extra bloat). This means that whatever
+version of the library that was used when the executable was compiled will be
+permanent. On the other hand, dynamic libraries (.dll or .so files) are
+executable on their own and are loaded at run-time.  This means that newer
+versions of the library can be compiled and linked to the executable as long as
+the interface remained the same; it also means that every executable that links
+a dynamic library re-uses the same code and separate threads can even use the
+library at the same time. A header-only library is an interface library that
+doesn't actually have compiled code; instead, you basically set properties for
+the target that make it easier for the end user.  For other types of libraries,
+check out CMake's documentation. You might also consider searching for more
+information on static vs dynamic libraries.
 
 #### Library Souce Code
 The final argument(s) is a list of source files for the library. In this case,
