@@ -1,14 +1,18 @@
 `const` is a keyword to specify that something is constant, or that it can not
-be changed by the user. Is is more than a hint as the computer will not let
-something change that was declared as `const`. It can be used to create 
-read-only information. 
+be changed by the user. It is more than a hint as the computer will not let
+something change that was declared as `const`. It can be used to create
+read-only information.
 
 ## Const Variables
-Any variable can be declared as `const` by including the keyword before the
-variable type at declaration:
+Any variable can be declared as `const` by including the keyword before (or
+after - but I recommend not doing this!) the variable type at declaration:
+
 ```cpp
 const double pi = 3.14159;
 ```
+
+...so you can do `double const pi = 3.14159;` for the same effect, but I don't
+recommend it for readabilty reasons - it is gross!
 
 There are definitely times when there are variables that should never change.
 Pi is a set number and it wouldn't make sense for a user to be able to change
@@ -24,14 +28,15 @@ and more safe to specify variables like Pi as `const`.
 Since C++ can only return 1 variable, it is common to have functions where the
 "return values" are really just arguments passed into the function by reference
 or by pointer. It isn't wise to pass large data types into functions by value
-because the copy operations aren't necessary and take up time; in this case,
-large variable should be passed into functions by reference or by pointer to
-avoid the copy operations. So just because a variable is passed into a function
-by reference/pointer does not mean that it was intended to be a "return value."
-To be explicit with functions, any arguments that will only be read and not
+because the copy operations aren't necessary and take up time; large variables
+should be passed into functions by reference or by pointer to avoid the copy
+operations. So just because a variable is passed into a function by
+reference/pointer does not mean that it was intended to be a "return value." To
+be explicit with functions, any arguments that will only be read and not
 modified should be qualified as `const`. That way everyone knows that the data
 will only be used and not changed. The syntax is pretty simple, just put the
 keyword `const` before the type of each argument you want to be read-only:
+
 ```cpp
 void getStats(const std::vector<double>& data, double& mean, double& st_dev)
 {
@@ -45,7 +50,7 @@ void getStats(const std::vector<double>& data, double& mean, double& st_dev)
   {
     temp += (val-mean)*(val-mean);
   }
-  
+
   st_dev = std::sqrt(temp / (data.size() - 1));
 }
 ```
@@ -79,10 +84,12 @@ int main()
 Usually with `const` variables you can read data from them. Therefore, it would
 make sense to be able to get the value from `j` since it should just be a copy
 of `i` and we weren't trying to write anything to `j`. However, none of the
-member functions were declared to be `const` safe. When a member function is not
-changing anything in the class, it should be declared as `const` safe in order
-to have the behavior we would expect. This is done after specifying function
-arguments and before the `{}` to define the function behavior:
+member functions were declared to be `const` safe, and a `const` object can only
+call member functions that are also declared `const`. When a member function is
+not changing anything in the class, it should be declared as `const` safe in
+order to have the behavior we would expect. This is done after specifying
+function arguments and before the `{}` to define the function behavior:
+
 ```cpp
 class MyInt
 {
@@ -149,3 +156,43 @@ had both `int getValue()` and `int getValue() const`, then `i.getValue()` would
 call the mutable version while `j.getValue()` would call the `const` version
 because `j` was a const object in the example above.
 
+
+## Const Pointers
+Pointers have some interesting behavior when it comes to `const`. There are 3
+different behaviors that can happen shown in the following lines of code:
+
+```cpp
+int a{0}, b{1};
+const int *ci_ptr = &a;
+int *const i_cptr = &a;
+const int *const ci_cptr = &a;
+
+ci_ptr = &b;
+// *ci_ptr = 7; // invalid b/c the thing it points to is constant
+
+*i_cptr = 7;
+// i_cptr = &b; // invalid b/c the value of the pointer is constant
+
+int i = *ci_cptr;
+```
+
+The first type of pointer above (`ci_ptr`) is a pointer to a constant variable,
+meaning that the pointer can change to point to any constant variable of that
+type but it cannot change the constant thing to which it points. In the code
+above, this is why it is valid to change `ci_ptr` to point to `b` instead of `a`
+but `ci_ptr` can not be used to change the value of `b` to 7.
+
+The second pointer above (`i_cptr`) is a constant pointer to an int, meaning
+that you can not change to point to a different variable but you can change the
+value to which it points. This is why `i_cptr` could be used to change the value
+of `a` to 7, but `i_cptr` could not be changed to point to `b` instead of `a`.
+
+If you want nothing about the pointer to be able to change, then you must use
+the 3rd version from the example (`ci_cptr`). `ci_cptr` is a constant pointer to
+a constant int, meaning that you can not change what it points to or the value
+to which it points. The only way that `ci_cptr` can be used is to read
+information: either the address of the pointer or the value stored at that
+address. This means that `ci_cptr` will always point to `a` and it can not be
+used to change the value of `a`; however, if `a` is change directly or by some
+other valid means then `ci_cptr` will see the new value of `a` when it is
+dereferenced.
