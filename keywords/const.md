@@ -173,7 +173,7 @@ ci_ptr = &b;
 *i_cptr = 7;
 // i_cptr = &b; // invalid b/c the value of the pointer is constant
 
-int i = *ci_cptr;
+b = *ci_cptr + 2;
 ```
 
 The first type of pointer above (`ci_ptr`) is a pointer to a constant variable,
@@ -193,6 +193,6 @@ a constant int, meaning that you can not change what it points to or the value
 to which it points. The only way that `ci_cptr` can be used is to read
 information: either the address of the pointer or the value stored at that
 address. This means that `ci_cptr` will always point to `a` and it can not be
-used to change the value of `a`; however, if `a` is change directly or by some
+used to change the value of `a`; however, if `a` is changed directly or by some
 other valid means then `ci_cptr` will see the new value of `a` when it is
 dereferenced.
